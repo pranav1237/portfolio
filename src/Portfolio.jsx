@@ -176,6 +176,7 @@ export default function Portfolio() {
   const springScale = useSpring(scrollYProgress, { stiffness: shouldReduceMotion ? 10000 : 140, damping: shouldReduceMotion ? 1000 : 28 });
   const scale = shouldReduceMotion ? scrollYProgress : springScale;
   const [filter, setFilter] = useState('ALL');
+  const [projectIndex, setProjectIndex] = useState(0);
   const [light, setLight] = useState(true);
   const [liveProjects, setLiveProjects] = useState([]);
   const [githubProfile, setGithubProfile] = useState(null);
@@ -238,11 +239,41 @@ export default function Portfolio() {
 
       <Reveal id="projects" className="section">
         <header><span>03 / SELECTED WORK</span><h2>Proof over<br/><em>promises.</em></h2><p>A selection of machine learning, AI, recommendation and full-stack projects.</p></header>
-        <div className="project-toolbar"><div className="filters" role="group" aria-label="Filter projects">{filters.map(x=><button aria-pressed={filter===x} className={filter===x?'active':''} onClick={()=>setFilter(x)} key={x}>{x}</button>)}</div><button className="sync-button" onClick={syncProjects} disabled={projectsLoading}>{projectsLoading ? 'SYNCING…' : '↻ REFRESH'}</button></div>
+        <div className="project-toolbar"><div className="filters" role="group" aria-label="Filter projects">{filters.map(x=><button aria-pressed={filter===x} className={filter===x?'active':''} onClick={()=>{setFilter(x);setProjectIndex(0);}} key={x}>{x}</button>)}</div><button className="sync-button" onClick={syncProjects} disabled={projectsLoading}>{projectsLoading ? 'SYNCING…' : '↻ REFRESH'}</button></div>
         <div className="project-count">{String(visibleProjects.length).padStart(2,'0')} PROJECTS / {liveProjects.length ? 'LIVE FROM GITHUB' : 'FEATURED PROJECTS'}{projectsUpdatedAt && <span> · SYNCED {formatUpdated(projectsUpdatedAt)}</span>}</div>
         {projectsError && <p className="sync-note">Live GitHub sync is temporarily unavailable. Showing the featured project list instead.</p>}
         {projectsLoading && !liveProjects.length && <p className="sync-note">Connecting to GitHub and loading your latest repositories…</p>}
-        <motion.div layout={!shouldReduceMotion} className="projects"><AnimatePresence mode="popLayout">{visibleProjects.map((p,i)=><motion.a layout={!shouldReduceMotion} initial={shouldReduceMotion ? false : { opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} exit={shouldReduceMotion ? undefined : { opacity: 0, y: -10 }} transition={{ duration: shouldReduceMotion ? 0 : .25 }} whileHover={shouldReduceMotion ? undefined : { y: -5 }} className="project" key={p.id} href={p.url} target="_blank" rel="noreferrer"><div className="project-top"><span>{String(i+1).padStart(2,'0')} / {p.language || 'PROJECT'}</span><b>↗</b></div><label>{categoryFor(p)}</label><h3>{p.title}</h3><p>{p.description}</p><footer><span>{p.stars !== null && p.stars !== undefined ? '★ ' + p.stars + ' STARS' : 'VIEW SOURCE'}</span><span>{p.updatedAt ? 'UPDATED ' + formatUpdated(p.updatedAt) : 'VIEW REPOSITORY'} ↗</span></footer></motion.a>)}</AnimatePresence></motion.div>
+        <div className="work-carousel" aria-label="Featured project carousel">
+          <div className="work-carousel-visual">
+            <div className="carousel-index"><span>SELECTED PROJECT</span><b>{String((projectIndex % Math.max(visibleProjects.length,1))+1).padStart(2,'0')} <i>/ {String(visibleProjects.length).padStart(2,'0')}</i></b></div>
+            <AnimatePresence mode="wait">
+              {visibleProjects.length ? <motion.div key={visibleProjects[projectIndex % visibleProjects.length].id} className="carousel-slide" initial={shouldReduceMotion ? false : { opacity: 0, clipPath: 'inset(0 0 100% 0)', scale: 1.035 }} animate={{ opacity: 1, clipPath: 'inset(0 0 0% 0)', scale: 1 }} exit={shouldReduceMotion ? undefined : { opacity: 0, clipPath: 'inset(0 0 0 100%)', scale: .985 }} transition={{ duration: shouldReduceMotion ? 0 : .72, ease: [0.76,0,0.24,1] }}>
+                <span className="slide-ghost">{String((projectIndex % visibleProjects.length)+1).padStart(2,'0')}</span>
+                <span className="slide-orbit slide-orbit-one" /><span className="slide-orbit slide-orbit-two" />
+                <div className="slide-caption"><span>{categoryFor(visibleProjects[projectIndex % visibleProjects.length])} / {visibleProjects[projectIndex % visibleProjects.length].language || 'PROJECT'}</span><span>PRANAV MAHAJAN — WORKS</span></div>
+                <div className="slide-center-mark">P<span>— / BUILD LOG</span></div>
+              </motion.div> : <div className="carousel-empty">No projects in this category yet.</div>}
+            </AnimatePresence>
+            <a className="carousel-round-cta" href={visibleProjects.length ? visibleProjects[projectIndex % visibleProjects.length].url : 'https://github.com/pranav1237'} target="_blank" rel="noreferrer" aria-label="Open selected project">↗</a>
+          </div>
+          <div className="work-carousel-info">
+            <div className="work-carousel-copy">
+              <span className="carousel-kicker">0{(projectIndex % Math.max(visibleProjects.length,1))+1} / FEATURED WORK</span>
+              <AnimatePresence mode="wait">
+                {visibleProjects.length ? <motion.div key={visibleProjects[projectIndex % visibleProjects.length].id} initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} exit={shouldReduceMotion ? undefined : { opacity: 0, y: -12 }} transition={{ duration: shouldReduceMotion ? 0 : .35 }}>
+                  <h3>{visibleProjects[projectIndex % visibleProjects.length].title}</h3>
+                  <p>{visibleProjects[projectIndex % visibleProjects.length].description}</p>
+                  <div className="carousel-meta"><span>{categoryFor(visibleProjects[projectIndex % visibleProjects.length])}</span><span>{visibleProjects[projectIndex % visibleProjects.length].stars != null ? '★ '+visibleProjects[projectIndex % visibleProjects.length].stars+' STARS' : 'SOURCE CODE AVAILABLE'}</span></div>
+                </motion.div> : null}
+              </AnimatePresence>
+            </div>
+            <div className="carousel-controls">
+              <button type="button" aria-label="Previous project" disabled={visibleProjects.length<2} onClick={()=>setProjectIndex(i=>(i-1+visibleProjects.length)%visibleProjects.length)}>←</button>
+              <button type="button" aria-label="Next project" disabled={visibleProjects.length<2} onClick={()=>setProjectIndex(i=>(i+1)%visibleProjects.length)}>→</button>
+              <span>{visibleProjects.length ? String((projectIndex%visibleProjects.length)+1).padStart(2,'0') : '00'} <i> / {String(visibleProjects.length).padStart(2,'0')}</i></span>
+            </div>
+          </div>
+        </div>
         <a className="all-link" href="https://github.com/pranav1237" target="_blank" rel="noreferrer">ALL REPOSITORIES ↗</a>
       </Reveal>
 
