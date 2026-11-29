@@ -205,6 +205,11 @@ export default function Portfolio() {
   }, []);
   const projectItems = liveProjects.length ? liveProjects : projects.map(p => ({ id: p[1], title: p[0], name: p[1], language: p[2], topics: [p[2].toLowerCase()], description: p[3], url: 'https://github.com/pranav1237/' + p[1], stars: null, forks: null, updatedAt: null }));
   const visibleProjects = projectItems.filter(p => filter === 'ALL' || categoryFor(p) === filter);
+  useEffect(() => {
+    if (shouldReduceMotion || visibleProjects.length < 2) return;
+    const timer = window.setInterval(() => setProjectIndex(index => (index + 1) % visibleProjects.length), 6500);
+    return () => window.clearInterval(timer);
+  }, [visibleProjects.length, shouldReduceMotion]);
 
   return <div className={light ? 'page light-theme' : 'page'} id="top">
     <motion.div className="progress" style={{ scaleX: scale }} />
@@ -247,7 +252,7 @@ export default function Portfolio() {
           <div className="work-carousel-visual">
             <div className="carousel-index"><span>SELECTED PROJECT</span><b>{String((projectIndex % Math.max(visibleProjects.length,1))+1).padStart(2,'0')} <i>/ {String(visibleProjects.length).padStart(2,'0')}</i></b></div>
             <AnimatePresence mode="wait">
-              {visibleProjects.length ? <motion.div key={visibleProjects[projectIndex % visibleProjects.length].id} className="carousel-slide" initial={shouldReduceMotion ? false : { opacity: 0, clipPath: 'inset(0 0 100% 0)', scale: 1.035 }} animate={{ opacity: 1, clipPath: 'inset(0 0 0% 0)', scale: 1 }} exit={shouldReduceMotion ? undefined : { opacity: 0, clipPath: 'inset(0 0 0 100%)', scale: .985 }} transition={{ duration: shouldReduceMotion ? 0 : .72, ease: [0.76,0,0.24,1] }}>
+              {visibleProjects.length ? <motion.div key={visibleProjects[projectIndex % visibleProjects.length].id} className="carousel-slide" initial={shouldReduceMotion ? false : { opacity: 0, y: '14%', clipPath: 'inset(100% 0 0 0)', scale: 1.025 }} animate={{ opacity: 1, y: '0%', clipPath: 'inset(0 0 0 0)', scale: 1 }} exit={shouldReduceMotion ? undefined : { opacity: 0, y: '-12%', clipPath: 'inset(0 0 100% 0)', scale: .985 }} transition={{ duration: shouldReduceMotion ? 0 : .72, ease: [0.76,0,0.24,1] }}>
                 <span className="slide-ghost">{String((projectIndex % visibleProjects.length)+1).padStart(2,'0')}</span>
                 <span className="slide-orbit slide-orbit-one" /><span className="slide-orbit slide-orbit-two" />
                 <div className="slide-caption"><span>{categoryFor(visibleProjects[projectIndex % visibleProjects.length])} / {visibleProjects[projectIndex % visibleProjects.length].language || 'PROJECT'}</span><span>PRANAV MAHAJAN — WORKS</span></div>
