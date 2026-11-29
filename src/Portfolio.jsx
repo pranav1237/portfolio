@@ -48,7 +48,7 @@ const formatUpdated = value => new Date(value).toLocaleDateString('en-US', { mon
 
 function Header({ light, setLight }) {
   const [open, setOpen] = useState(false);
-  const links = ['Experience','Projects','Stack','About','Certificates','Contact'];
+  const links = ['Experience','Projects','GitHub','Stack','About','Certificates','Contact'];
   return <header className="header">
     <a className="brand" href="#top" aria-label="Pranav Mahajan home">
       <b>PM</b><span>PRANAV MAHAJAN<small>AI/ML × DATA × SOFTWARE</small></span>
@@ -125,6 +125,51 @@ function LinkedInConnection() {
   </div>;
 }
 
+function GitHubProfilePanel({ profile, repositories }) {
+  const totalStars = repositories.length
+    ? repositories.reduce((total, repository) => total + (Number(repository.stars) || 0), 0)
+    : '—';
+  const metrics = [
+    { label: 'PUBLIC REPOSITORIES', value: profile?.publicRepos ?? '—' },
+    { label: 'FOLLOWERS', value: profile?.followers ?? '—' },
+    { label: 'FOLLOWING', value: profile?.following ?? '—' },
+    { label: 'STARS ON PUBLIC REPOS', value: totalStars }
+  ];
+
+  return <div className="github-showcase">
+    <div className="github-profile-card">
+      <div className="github-profile-identity">
+        <img
+          className="github-avatar"
+          src={profile?.avatarUrl || 'https://avatars.githubusercontent.com/u/179743264?v=4'}
+          alt="Pranav Mahajan GitHub avatar"
+          loading="lazy"
+        />
+        <div className="github-profile-copy">
+          <span className="eyebrow-mini">GITHUB / PUBLIC PROFILE</span>
+          <h3>{profile?.name || 'Pranav Mahajan'}</h3>
+          <p><b>@pranav1237</b> · {profile?.bio || 'AI/ML · Data · Software Engineering'}</p>
+          <small>BUILDING IN PUBLIC · INDIA</small>
+        </div>
+      </div>
+      <a className="github-profile-button" href="https://github.com/pranav1237" target="_blank" rel="noopener noreferrer">
+        VIEW GITHUB PROFILE <span>↗</span>
+      </a>
+    </div>
+    <div className="github-metrics">
+      {metrics.map(metric => <div className="github-metric" key={metric.label}>
+        <b>{typeof metric.value === 'number' ? metric.value.toLocaleString() : metric.value}</b>
+        <span>{metric.label}</span>
+      </div>)}
+    </div>
+    <div className="github-shortcuts">
+      <a href="https://github.com/pranav1237?tab=repositories" target="_blank" rel="noopener noreferrer">EXPLORE REPOSITORIES <span>↗</span></a>
+      <a href="https://github.com/pranav1237?tab=stars" target="_blank" rel="noopener noreferrer">STARRED PROJECTS <span>↗</span></a>
+      <a href="https://github.com/pranav1237" target="_blank" rel="noopener noreferrer">CONTRIBUTION ACTIVITY <span>↗</span></a>
+    </div>
+  </div>;
+}
+
 export default function Portfolio() {
   const shouldReduceMotion = useReducedMotion();
   const { scrollYProgress } = useScroll();
@@ -133,6 +178,7 @@ export default function Portfolio() {
   const [filter, setFilter] = useState('ALL');
   const [light, setLight] = useState(false);
   const [liveProjects, setLiveProjects] = useState([]);
+  const [githubProfile, setGithubProfile] = useState(null);
   const [projectsLoading, setProjectsLoading] = useState(true);
   const [projectsError, setProjectsError] = useState(false);
   const [projectsUpdatedAt, setProjectsUpdatedAt] = useState(null);
@@ -142,6 +188,7 @@ export default function Portfolio() {
       if (!response.ok) throw new Error('GitHub sync unavailable');
       const data = await response.json();
       setLiveProjects(Array.isArray(data.items) ? data.items : []);
+      setGithubProfile(data.profile || null);
       setProjectsUpdatedAt(data.updatedAt || new Date().toISOString());
       setProjectsError(false);
     } catch {
@@ -168,7 +215,7 @@ export default function Portfolio() {
           <small className="kicker">AI / ML × DATA × SOFTWARE ENGINEERING</small>
           <h1>Curious mind.<br/><em>Clear intent.</em></h1>
           <p>Computer Science & Engineering student at Bennett University, exploring AI/ML, data analytics and software. I like building technically interesting work that people can actually use.</p>
-          <div className="actions"><a className="primary" href="#projects">Explore my work <span>↘</span></a><a className="secondary" href="#contact">Get in touch <span>↗</span></a></div>
+          <div className="actions"><a className="primary" href="#projects">Explore my work <span>↘</span></a><a className="secondary" href="#github">GitHub profile <span>↗</span></a><a className="secondary" href="#contact">Get in touch <span>↗</span></a></div>
           <div className="meta">GREATER DELHI AREA · INDIA　 /　 PYTHON · SQL · AGENTIC AI</div>
         </motion.div>
         <motion.div className="portrait" initial={shouldReduceMotion ? false : { opacity: 0, scale: .97 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: shouldReduceMotion ? 0 : 1, delay: shouldReduceMotion ? 0 : .15 }}>
@@ -197,15 +244,20 @@ export default function Portfolio() {
         <a className="all-link" href="https://github.com/pranav1237" target="_blank" rel="noreferrer">ALL REPOSITORIES ↗</a>
       </Reveal>
 
-      <Reveal id="stack" className="section"><header><span>04 / TOOLKIT</span><h2>Tools for<br/><em>the curious.</em></h2></header><div className="skills">{skills.map(s=><span key={s}>{s}</span>)}</div></Reveal>
+      <Reveal id="github" className="section github-section">
+        <header><span>04 / GITHUB PROFILE</span><h2>My work lives<br/><em>on GitHub.</em></h2><p>Explore my public repositories, follow what I am building, and see the activity behind the projects.</p></header>
+        <GitHubProfilePanel profile={githubProfile} repositories={liveProjects} />
+      </Reveal>
 
-      <Reveal id="about" className="section about"><header><span>05 / ABOUT</span><h2>A little context.</h2></header><div><h3>B.Tech · Computer Science & Engineering</h3><p>Bennett University · 2024 — Present · AI / ML</p><hr/><h3>Shiv Jyoti International School</h3><p>Class XII · Science (PCM) · 2023 — 2024</p><LinkedInConnection /></div></Reveal>
+      <Reveal id="stack" className="section"><header><span>05 / TOOLKIT</span><h2>Tools for<br/><em>the curious.</em></h2></header><div className="skills">{skills.map(s=><span key={s}>{s}</span>)}</div></Reveal>
 
-      <Reveal id="certificates" className="section"><header><span>06 / CERTIFICATIONS</span><h2>Proof of<br/><em>curiosity.</em></h2><p>Verified learning, credentials and milestones.</p></header>
+      <Reveal id="about" className="section about"><header><span>06 / ABOUT</span><h2>A little context.</h2></header><div><h3>B.Tech · Computer Science & Engineering</h3><p>Bennett University · 2024 — Present · AI / ML</p><hr/><h3>Shiv Jyoti International School</h3><p>Class XII · Science (PCM) · 2023 — 2024</p><LinkedInConnection /></div></Reveal>
+
+      <Reveal id="certificates" className="section"><header><span>07 / CERTIFICATIONS</span><h2>Proof of<br/><em>curiosity.</em></h2><p>Verified learning, credentials and milestones.</p></header>
         {certificates.length ? <div className="certificate-grid">{certificates.map((certificate,i)=><article className={`certificate${i === 2 ? " certificate-featured" : ""}`} key={certificate.id || certificate.name}><span>{String(i+1).padStart(2, "0")} / {certificate.category || 'CERTIFICATE'}</span><h3>{certificate.name}</h3><p>{certificate.issuer} · {certificate.date}</p>{certificate.credentialUrl && <a href={certificate.credentialUrl} target="_blank" rel="noreferrer">VERIFY CREDENTIAL ↗</a>}{certificate.image && <a href={certificate.image} target="_blank" rel="noreferrer">VIEW CERTIFICATE ↗</a>}</article>)}</div> : <div className="certificate-empty"><span>LEARNING & CREDENTIALS</span><h3>More certificates on the way.</h3><p>These five certificate titles are listed on your LinkedIn profile. Issuers, dates and verification links were not included in the profile text you shared, so they are intentionally left unverified.</p></div>}
       </Reveal>
 
-      <Reveal id="contact" className="contact"><div><span>07 / CONTACT</span><h2>Let’s make<br/><em>something matter.</em></h2><p>Open to internships and project opportunities across software engineering, AI/ML and data analytics.</p></div><div className="contact-links"><a href="mailto:pranavmahajan.4122005@gmail.com">EMAIL ME <span>↗</span></a><a href="https://www.linkedin.com/in/pranav-mahajan-673283323/" target="_blank" rel="noreferrer">LINKEDIN <span>↗</span></a><a href="https://github.com/pranav1237" target="_blank" rel="noreferrer">GITHUB <span>↗</span></a><a href="/Pranav_Mahajan_Resume.docx">RESUME <span>↗</span></a></div></Reveal>
+      <Reveal id="contact" className="contact"><div><span>08 / CONTACT</span><h2>Let’s make<br/><em>something matter.</em></h2><p>Open to internships and project opportunities across software engineering, AI/ML and data analytics.</p></div><div className="contact-links"><a href="mailto:pranavmahajan.4122005@gmail.com">EMAIL ME <span>↗</span></a><a href="https://www.linkedin.com/in/pranav-mahajan-673283323/" target="_blank" rel="noreferrer">LINKEDIN <span>↗</span></a><a href="https://github.com/pranav1237" target="_blank" rel="noreferrer">GITHUB <span>↗</span></a><a href="/Pranav_Mahajan_Resume.docx">RESUME <span>↗</span></a></div></Reveal>
     </main>
     <footer className="site-footer"><span>© {new Date().getFullYear()} PRANAV MAHAJAN</span><a href="#top">BACK TO TOP ↑</a></footer>
   </div>;
