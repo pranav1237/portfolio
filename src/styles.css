@@ -194,3 +194,28 @@ section{scroll-margin-top:100px}
 @media (max-width: 480px) and (prefers-reduced-motion: reduce) {
   .role:hover { padding-left: 0; }
 }
+
+
+/* GitHub profile dashboard */
+.github-showcase{display:grid;gap:12px}
+.github-profile-card{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;padding:28px;background:var(--panel);border:1px solid var(--line)}
+.github-profile-card:after{content:"";position:absolute;width:280px;height:280px;right:16%;top:-210px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,#69f0c1 13%,transparent),transparent 70%);pointer-events:none}
+.github-profile-identity{display:flex;align-items:center;gap:20px;min-width:0;position:relative;z-index:1}
+.github-avatar{width:88px;height:88px;object-fit:cover;border-radius:50%;border:1px solid var(--line);background:var(--bg);flex-shrink:0}
+.github-profile-copy{min-width:0}
+.github-profile-copy h3{font-size:clamp(22px,3vw,30px);letter-spacing:-.04em;margin:8px 0 5px}
+.github-profile-copy p{max-width:570px;color:var(--muted);font-size:12px;line-height:1.7;margin:0}
+.github-profile-copy p b{color:var(--text);font-family:ui-monospace,monospace;font-weight:600}
+.github-profile-copy small{display:block;margin-top:10px;color:var(--soft);font:8px ui-monospace,monospace;letter-spacing:.12em}
+.github-profile-button{position:relative;z-index:1;display:inline-flex;align-items:center;gap:18px;padding:13px 16px;border:1px solid var(--text);background:var(--text);color:var(--bg);font:9px ui-monospace,monospace;letter-spacing:.07em;transition:transform .2s,opacity .2s}
+.github-profile-button:hover{transform:translateY(-3px);opacity:.88}
+.github-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.github-metric{min-width:0;padding:20px;background:var(--panel);border:1px solid var(--line)}
+.github-metric b{display:block;font:600 clamp(21px,3vw,30px) ui-monospace,monospace;letter-spacing:-.06em;margin-bottom:9px}
+.github-metric span{display:block;color:var(--soft);font:8px ui-monospace,monospace;letter-spacing:.1em;line-height:1.6}
+.github-shortcuts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.github-shortcuts a{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;border:1px solid var(--line);color:var(--muted);font:9px ui-monospace,monospace;letter-spacing:.04em;transition:background .2s,color .2s,border-color .2s}
+.github-shortcuts a:hover{background:var(--text);color:var(--bg);border-color:var(--text)}
+@media(max-width:800px){.github-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.github-profile-card{align-items:flex-start}.github-profile-button{margin-left:108px}}
+@media(max-width:520px){.github-profile-card{padding:18px}.github-profile-identity{gap:13px}.github-avatar{width:64px;height:64px}.github-profile-copy p{font-size:11px}.github-profile-button{margin-left:77px}.github-shortcuts{grid-template-columns:1fr}.github-metric{padding:16px}}
+@media(prefers-reduced-motion:reduce){.github-profile-button:hover{transform:none}}
