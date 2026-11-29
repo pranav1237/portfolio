@@ -176,7 +176,7 @@ export default function Portfolio() {
   const springScale = useSpring(scrollYProgress, { stiffness: shouldReduceMotion ? 10000 : 140, damping: shouldReduceMotion ? 1000 : 28 });
   const scale = shouldReduceMotion ? scrollYProgress : springScale;
   const [filter, setFilter] = useState('ALL');
-  const [light, setLight] = useState(false);
+  const [light, setLight] = useState(true);
   const [liveProjects, setLiveProjects] = useState([]);
   const [githubProfile, setGithubProfile] = useState(null);
   const [projectsLoading, setProjectsLoading] = useState(true);
