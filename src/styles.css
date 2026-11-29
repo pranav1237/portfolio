@@ -229,7 +229,6 @@ body{background:#f5f4ef;color:#20211e}
 .page:before{opacity:.018;z-index:0}
 .page:after{display:none}
 .page>*{position:relative;z-index:1}
-.page.light-theme{color-scheme:dark;--bg:#171815;--panel:#20211d;--panel-hover:#292a25;--text:#f1f0e9;--muted:#b1b0a7;--soft:#85867c;--line:rgba(241,240,233,.15);--accent:#c2c5ad;--accent-soft:rgba(194,197,173,.09);background:var(--bg);color:var(--text)}
 .header{max-width:1200px;padding:16px 24px;background:color-mix(in srgb,var(--bg) 94%,transparent);border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
 .brand b{color:var(--text);border-color:var(--line);box-shadow:none}
 .header nav a,.theme,.menu{color:var(--muted)}
@@ -332,3 +331,27 @@ main,.site-footer{max-width:1200px}
 @media(max-width:800px){.work-carousel{grid-template-columns:1fr}.work-carousel-visual{min-height:340px}.work-carousel-info{min-height:270px;padding:28px}.carousel-round-cta{width:52px;height:52px}.slide-center-mark{width:130px;height:130px}}
 @media(max-width:480px){.work-carousel-visual{min-height:290px}.carousel-index{left:18px;right:18px;top:18px}.slide-caption{left:18px;right:18px;bottom:17px;font-size:7px}.work-carousel-info{padding:22px}.work-carousel-copy h3{font-size:34px}.carousel-controls{margin-top:28px}}
 @media(prefers-reduced-motion:reduce){.carousel-slide:before,.carousel-slide:after{animation:none}.carousel-round-cta:hover{transform:translateY(-50%)}}
+
+/* Light-first palette and a true vertical editorial project carousel */
+.page.light-theme{color-scheme:light}
+.page.light-theme .work-carousel-visual{background:linear-gradient(145deg,#eeede7 0%,#deded6 58%,#cfd1c9 100%)}
+.page.light-theme .carousel-index,.page.light-theme .slide-caption{color:#33372f}
+.page.light-theme .carousel-index i,.page.light-theme .carousel-controls i{color:#78816b}
+.page.light-theme .carousel-slide{background:radial-gradient(ellipse at 55% 45%,rgba(101,115,79,.17),transparent 34%),linear-gradient(140deg,#e6e6dd,#d5d8cf 68%,#c7cbc1)}
+.page.light-theme .carousel-slide:before{border-color:rgba(50,58,45,.28);box-shadow:0 0 0 28px rgba(50,58,45,.035),0 0 0 70px rgba(50,58,45,.025),0 0 90px rgba(101,115,79,.1)}
+.page.light-theme .carousel-slide:after{border-color:rgba(50,58,45,.3)}
+.page.light-theme .slide-ghost{color:rgba(32,33,30,.07)}
+.page.light-theme .slide-orbit{background:#65734f;box-shadow:0 0 22px rgba(101,115,79,.5)}
+.page.light-theme .slide-center-mark{color:#20211e;border-color:rgba(32,33,30,.35);box-shadow:0 0 0 12px rgba(32,33,30,.035),0 0 70px rgba(101,115,79,.12)}
+.page.light-theme .slide-center-mark span{color:#65734f}
+.page.light-theme .carousel-round-cta{border-color:rgba(32,33,30,.65);background:rgba(245,244,239,.45);color:#20211e}
+.page.light-theme .carousel-round-cta:hover{background:#20211e;color:#f5f4ef}
+.page:not(.light-theme) .work-carousel-visual{background:linear-gradient(145deg,#202a34,#111820 58%,#070a0d)}
+.page:not(.light-theme) .carousel-slide{background:radial-gradient(ellipse at 55% 45%,rgba(171,196,221,.24),transparent 32%),linear-gradient(140deg,#37404a,#10171e 68%,#020303)}
+.page:not(.light-theme) .carousel-index,.page:not(.light-theme) .slide-caption{color:#dbe4ec}
+.page:not(.light-theme) .slide-center-mark{color:#f4f6f8}
+.page:not(.light-theme) .slide-center-mark span{color:#abc4dd}
+.work-carousel-visual{min-height:500px}
+.work-carousel{min-height:500px}
+@media(max-width:800px){.work-carousel-visual{min-height:340px}.work-carousel{min-height:0}}
+@media(prefers-reduced-motion:reduce){.carousel-slide{will-change:auto}}
