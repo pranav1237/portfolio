@@ -217,9 +217,11 @@ export default function Portfolio() {
           <p>Computer Science & Engineering student at Bennett University, exploring AI/ML, data analytics and software. I like building technically interesting work that people can actually use.</p>
           <div className="actions"><a className="primary" href="#projects">Explore my work <span>↘</span></a><a className="secondary" href="#github">GitHub profile <span>↗</span></a><a className="secondary" href="#contact">Get in touch <span>↗</span></a></div>
           <div className="meta">GREATER DELHI AREA · INDIA　 /　 PYTHON · SQL · AGENTIC AI</div>
+          <div className="hero-proof" aria-label="Areas of focus"><span><b>01</b> INTELLIGENT SYSTEMS</span><span><b>02</b> DATA & INSIGHTS</span><span><b>03</b> PRODUCT ENGINEERING</span></div>
         </motion.div>
         <motion.div className="portrait" initial={shouldReduceMotion ? false : { opacity: 0, scale: .97 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: shouldReduceMotion ? 0 : 1, delay: shouldReduceMotion ? 0 : .15 }}>
           <img src={portrait} alt="Portrait of Pranav Mahajan" fetchPriority="high"/>
+          <div className="portrait-orbit" aria-hidden="true"><span>AI / ML</span><span>DATA</span><span>BUILD • LEARN • SHIP</span></div>
           <span>PORTRAIT / 001</span><small>COMPUTER SCIENCE & ENGINEERING</small>
           <div className="portrait-mark">PM<span>— 01</span></div>
         </motion.div>
