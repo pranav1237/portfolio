@@ -30,7 +30,7 @@ export default function ParticleFaceScene() {
     const portrait = new THREE.Group();
     scene.add(portrait);
     const clock = new THREE.Clock();
-    const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
+    const pointer = { x: 0, y: 0, tx: 0, ty: 0, active: false };
     let geometry;
     let points;
     let frame = 0;
@@ -64,7 +64,7 @@ export default function ParticleFaceScene() {
           const g = pixels[index + 1] / 255;
           const b = pixels[index + 2] / 255;
           const luminance = (r * 0.2126 + g * 0.7152 + b * 0.0722);
-          if (alpha < 0.15 || luminance < 0.075) continue;
+          if (alpha < 0.15 || luminance < 0.018) continue;
 
           const nx = x / width - 0.5;
           const ny = 0.5 - y / height;
@@ -81,7 +81,7 @@ export default function ParticleFaceScene() {
           );
 
           const warm = Math.min(1, Math.max(0, luminance * 1.35));
-          colors.push(0.72 + warm * 0.22, 0.62 + warm * 0.19, 0.48 + warm * 0.18);
+          const detail = 0.24 + warm * 0.76;\n          colors.push(detail * (0.82 + warm * 0.18), detail * (0.72 + warm * 0.16), detail * (0.55 + warm * 0.12));
           sizes.push(0.65 + Math.random() * 0.8);
         }
       }
@@ -164,7 +164,7 @@ export default function ParticleFaceScene() {
       pointer.tx = ((event.clientX - rect.left) / rect.width - 0.5) * 2;
       pointer.ty = -((event.clientY - rect.top) / rect.height - 0.5) * 2;
     };
-    const onPointerLeave = () => { pointer.tx = 0; pointer.ty = 0; };
+    const onPointerLeave = () => { pointer.active = false; pointer.tx = 0; pointer.ty = 0; };
     host.addEventListener('pointermove', onPointerMove, { passive: true });
     host.addEventListener('pointerleave', onPointerLeave, { passive: true });
 
@@ -186,7 +186,7 @@ export default function ParticleFaceScene() {
           const force = influence * influence * 0.58;
           const targetX = targets[i] + (distance > 0.001 ? dx / distance : 0) * force;
           const targetY = targets[i + 1] + (distance > 0.001 ? dy / distance : 0) * force + wave;
-          const targetZ = targets[i + 2] + influence * 0.32;
+          const targetZ = targets[i + 2] + influence * 0.07;
           positions[i] += (targetX - positions[i]) * ease;
           positions[i + 1] += (targetY - positions[i + 1]) * ease;
           positions[i + 2] += (targetZ - positions[i + 2]) * ease;
