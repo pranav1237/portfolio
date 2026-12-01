@@ -53,6 +53,19 @@ export default function ParticleFaceScene({ light = false }) {
       const drawHeight = image.height * scale;
       context.drawImage(image, (width - drawWidth) / 2, (height - drawHeight) / 2, drawWidth, drawHeight);
       const pixels = context.getImageData(0, 0, width, height).data;
+      // Estimate the source background from four small corner patches. Only
+      // discard pixels that closely match that sampled background; this keeps
+      // dark hair, eyebrows and suit detail from being mistaken for empty space.
+      const cornerSamples = [[2, 2], [width - 3, 2], [2, height - 3], [width - 3, height - 3]];
+      const background = [0, 0, 0];
+      cornerSamples.forEach(([cx, cy]) => {
+        const index = (cy * width + cx) * 4;
+        background[0] += pixels[index] / 255;
+        background[1] += pixels[index + 1] / 255;
+        background[2] += pixels[index + 2] / 255;
+      });
+      background.forEach((value, index) => { background[index] = value / cornerSamples.length; });
+      const backgroundLuminance = background[0] * 0.2126 + background[1] * 0.7152 + background[2] * 0.0722;
       const positions = [];
       const targets = [];
       const colors = [];
@@ -68,7 +81,16 @@ export default function ParticleFaceScene({ light = false }) {
           const g = pixels[index + 1] / 255;
           const b = pixels[index + 2] / 255;
           const luminance = (r * 0.2126 + g * 0.7152 + b * 0.0722);
-          if (alpha < 0.08) continue; // Keep dark hair, eyes, eyebrows and other defining facial detail.
+          if (alpha < 0.08) continue;
+          if (lightRef.current) {
+            const backgroundDistance = Math.sqrt(
+              (r - background[0]) ** 2 +
+              (g - background[1]) ** 2 +
+              (b - background[2]) ** 2
+            );
+            const backgroundToneMatch = Math.abs(luminance - backgroundLuminance) < 0.045;
+            if (backgroundDistance < 0.065 && backgroundToneMatch) continue;
+          }
 
           const nx = x / width - 0.5;
           const ny = 0.5 - y / height;
