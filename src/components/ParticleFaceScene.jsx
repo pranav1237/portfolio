@@ -140,7 +140,7 @@ export default function ParticleFaceScene() {
       if (ready && geometry) {
         const positions = geometry.attributes.position.array;
         const targets = geometry.attributes.aTarget.array;
-        const ease = reducedMotion ? 0.08 : 0.027;
+        const ease = reducedMotion ? 1 : 0.027;
         for (let i = 0; i < positions.length; i += 3) {
           const drift = reducedMotion ? 0 : Math.sin(elapsed * 0.42 + i * 0.013) * 0.012;
           positions[i] += (targets[i] - positions[i]) * ease;
