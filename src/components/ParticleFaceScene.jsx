@@ -3,8 +3,10 @@ import * as THREE from 'three';
 
 const PORTRAIT_SRC = '/portrait-reference.jpg.b64';
 
-export default function ParticleFaceScene() {
+export default function ParticleFaceScene({ light = false }) {
   const hostRef = useRef(null);
+  const lightRef = useRef(light);
+  useEffect(() => { lightRef.current = light; }, [light]);
 
   useEffect(() => {
     const host = hostRef.current;
@@ -93,18 +95,19 @@ export default function ParticleFaceScene() {
       const material = new THREE.ShaderMaterial({
         transparent: true,
         depthWrite: false,
-        blending: THREE.AdditiveBlending,
+        blending: THREE.NormalBlending,
         vertexColors: true,
-        uniforms: { uPixelRatio: { value: renderer.getPixelRatio() }, uTime: { value: 0 } },
+        uniforms: { uPixelRatio: { value: renderer.getPixelRatio() }, uTime: { value: 0 }, uLightMode: { value: lightRef.current ? 1 : 0 } },
         vertexShader: `
           attribute vec3 aTarget;
           attribute float aSize;
           uniform float uPixelRatio;
           uniform float uTime;
+          uniform float uLightMode;
           varying vec3 vColor;
           varying float vAlpha;
           void main() {
-            vColor = color;
+            vColor = mix(color, vec3(0.16, 0.145, 0.115), uLightMode);
             vec3 p = position;
             vec4 mv = modelViewMatrix * vec4(p, 1.0);
             gl_Position = projectionMatrix * mv;
@@ -119,7 +122,7 @@ export default function ParticleFaceScene() {
             float glow = 1.0 - smoothstep(0.12, 0.5, d);
             float core = 1.0 - smoothstep(0.0, 0.16, d);
             if (glow < 0.02) discard;
-            gl_FragColor = vec4(vColor * (0.7 + core * 0.9), glow * vAlpha * 0.8);
+            gl_FragColor = vec4(vColor * (0.7 + core * 0.9), glow * vAlpha * mix(0.88, 0.96, 1.0));
           }`
       });
       points = new THREE.Points(geometry, material);
@@ -183,17 +186,18 @@ export default function ParticleFaceScene() {
           const interaction = pointer.active && !reducedMotion ? 1 : 0;
           // Keep the portrait's source shape dominant. Pointer motion adds only a
           // tiny local shimmer; it must never push a visible hole into the face.
-          const influence = interaction ? Math.max(0, 1 - distance / 0.38) : 0;
-          const force = influence * influence * 0.038;
+          const influence = interaction ? Math.max(0, 1 - distance / 0.78) : 0;
+          const force = influence * influence * 0.145;
           const targetX = targets[i] + (distance > 0.001 ? dx / distance : 0) * force;
           const targetY = targets[i + 1] + (distance > 0.001 ? dy / distance : 0) * force + wave;
-          const targetZ = targets[i + 2] + influence * 0.008;
+          const targetZ = targets[i + 2] + influence * 0.028;
           positions[i] += (targetX - positions[i]) * ease;
           positions[i + 1] += (targetY - positions[i + 1]) * ease;
           positions[i + 2] += (targetZ - positions[i + 2]) * ease;
         }
         geometry.attributes.position.needsUpdate = true;
         points.material.uniforms.uTime.value = elapsed;
+        points.material.uniforms.uLightMode.value = lightRef.current ? 1 : 0;
         portrait.rotation.y = (pointer.active ? pointer.x * 0.045 : 0) + (reducedMotion ? 0 : Math.sin(elapsed * 0.2) * 0.008);
         portrait.rotation.x = pointer.active ? pointer.y * 0.025 : 0;
       }
