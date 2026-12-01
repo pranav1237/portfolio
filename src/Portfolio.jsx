@@ -235,7 +235,7 @@ export default function Portfolio() {
           <div className="hero-proof" aria-label="Areas of focus"><span><b>01</b> INTELLIGENT SYSTEMS</span><span><b>02</b> DATA & INSIGHTS</span><span><b>03</b> PRODUCT ENGINEERING</span></div>
         </motion.div>
         <motion.div className="portrait hero-art" initial={shouldReduceMotion ? false : { opacity: 0, scale: .97 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: shouldReduceMotion ? 0 : 1, delay: shouldReduceMotion ? 0 : .15 }}>
-          <img className="portrait-fallback" src={portrait} alt="Portrait of Pranav Mahajan" fetchPriority="high"/><Suspense fallback={<div className="scene-loading" aria-hidden="true" />}><ParticleFaceScene /></Suspense>
+          <img className="portrait-fallback" src={portrait} alt="Portrait of Pranav Mahajan" fetchPriority="high"/><Suspense fallback={<div className="scene-loading" aria-hidden="true" />}><ParticleFaceScene light={light} /></Suspense>
           <div className="portrait-orbit" aria-hidden="true"><span>AI / ML</span><span>DATA</span><span>BUILD • LEARN • SHIP</span></div>
           <span>PORTRAIT / 001</span><small>COMPUTER SCIENCE & ENGINEERING</small>
           <div className="portrait-mark">PM<span>— 01</span></div>
