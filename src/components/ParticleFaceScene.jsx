@@ -150,6 +150,8 @@ export default function ParticleFaceScene() {
       renderer.setSize(w, h, false);
       camera.aspect = w / h;
       camera.position.z = w < 620 ? 8.8 : 7.8;
+      portrait.position.x = w < 720 ? 0 : 0.62;
+      portrait.position.y = w < 720 ? 0.2 : 0;
       camera.updateProjectionMatrix();
     };
     const observer = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(resize) : null;
