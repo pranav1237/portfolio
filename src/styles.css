@@ -877,3 +877,22 @@ body::before{display:none!important}
   .portfolio-shell .site-footer .footer-inner { flex-wrap: wrap; }
   .portfolio-shell .site-footer .footer-inner > span { order: 3; width: 100%; }
 }
+
+
+/* Mobile particle portrait input: preserve vertical scrolling and pass touches to WebGL. */
+.portfolio-shell .particle-face-scene {
+  touch-action: pan-y;
+}
+.portfolio-shell .particle-face-scene canvas {
+  touch-action: pan-y;
+}
+.portfolio-shell .hero-art::before,
+.portfolio-shell .hero-art::after,
+.portfolio-shell .particle-face-scene .scene-fallback,
+.portfolio-shell .particle-face-scene .scene-coordinate,
+.portfolio-shell .portrait-orbit,
+.portfolio-shell .portrait-mark,
+.portfolio-shell .hero-art > span,
+.portfolio-shell .hero-art > small {
+  pointer-events: none;
+}
