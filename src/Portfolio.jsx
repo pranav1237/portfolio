@@ -1,8 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion, useScroll, useSpring } from 'framer-motion';
 import './styles.css';
-import ParticleBackground from './components/ParticleBackground.jsx';
-import CustomCursor from './components/CustomCursor.jsx';
 
 const portrait = '/ezmaker_cabc36d0da9eb2aa3bc5eabb1113cfd1.png';
 const skills = ['Python','SQL','Java','C++','JavaScript','React','Node.js','Pandas','NumPy','Scikit-learn','Machine Learning','Agentic AI','LangChain','LangGraph','CrewAI','Power BI','Tableau','Excel','Git'];
@@ -117,12 +115,12 @@ function useSafeReveal() {
 
 function Reveal({ children, className = '', id }) {
   const { ref, visible, reduceMotion } = useSafeReveal();
-  return <motion.section ref={ref} id={id} className={className} initial={reduceMotion ? false : { opacity: 0, y: 26 }} animate={visible ? { opacity: 1, y: 0 } : { opacity: 0, y: 26 }} transition={{ duration: reduceMotion ? 0 : 0.65, ease: [0.22, 1, 0.36, 1] }}>{children}</motion.section>;
+  return <motion.section ref={ref} id={id} className={className} initial={reduceMotion ? false : { opacity: 0, y: 18 }} animate={visible ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }} transition={{ duration: reduceMotion ? 0 : 0.8, ease: [0.22, 1, 0.36, 1] }}>{children}</motion.section>;
 }
 
 function RevealItem({ children, className = '', delay = 0 }) {
   const { ref, visible, reduceMotion } = useSafeReveal();
-  return <motion.article ref={ref} className={className} initial={reduceMotion ? false : { opacity: 0, y: 15 }} animate={visible ? { opacity: 1, y: 0 } : { opacity: 0, y: 15 }} transition={{ duration: reduceMotion ? 0 : 0.5, delay: reduceMotion ? 0 : delay }}>{children}</motion.article>;
+  return <motion.article ref={ref} className={className} initial={reduceMotion ? false : { opacity: 0, y: 12 }} animate={visible ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }} transition={{ duration: reduceMotion ? 0 : 0.65, delay: reduceMotion ? 0 : Math.min(delay, 0.35), ease: [0.22, 1, 0.36, 1] }}>{children}</motion.article>;
 }
 
 function LinkedInConnection() {
@@ -221,8 +219,6 @@ export default function Portfolio() {
   }, [visibleProjects.length, shouldReduceMotion]);
 
   return <div className={light ? 'page light-theme' : 'page'} id="top">
-    <ParticleBackground />
-    <CustomCursor />
     <motion.div className="progress" style={{ scaleX: scale }} />
     <Header light={light} setLight={setLight} />
     <main>
