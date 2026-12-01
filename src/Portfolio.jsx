@@ -138,10 +138,21 @@ function GitHubProfilePanel({ profile, repositories }) {
   const totalStars = repositories.length
     ? repositories.reduce((total, repository) => total + (Number(repository.stars) || 0), 0)
     : '—';
+  const languageCounts = repositories.reduce((counts, repository) => {
+    const language = repository.language;
+    if (language) counts[language] = (counts[language] || 0) + 1;
+    return counts;
+  }, {});
+  const topLanguages = Object.entries(languageCounts).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([language]) => language).join(' · ') || '—';
+  const activeRepositories = repositories.filter(repository => {
+    if (!repository.updatedAt) return false;
+    const updated = new Date(repository.updatedAt).getTime();
+    return Number.isFinite(updated) && Date.now() - updated <= 90 * 24 * 60 * 60 * 1000;
+  }).length;
   const metrics = [
-    { label: 'PUBLIC REPOSITORIES', value: profile?.publicRepos ?? '—' },
-    { label: 'FOLLOWERS', value: profile?.followers ?? '—' },
-    { label: 'FOLLOWING', value: profile?.following ?? '—' },
+    { label: 'PUBLIC REPOSITORIES', value: profile?.publicRepos ?? repositories.length ?? '—' },
+    { label: 'TOP LANGUAGES', value: topLanguages },
+    { label: 'ACTIVE REPOSITORIES · 90D', value: activeRepositories },
     { label: 'STARS ON PUBLIC REPOS', value: totalStars }
   ];
 
@@ -157,7 +168,7 @@ function GitHubProfilePanel({ profile, repositories }) {
         <div className="github-profile-copy">
           <span className="eyebrow-mini">GITHUB / PUBLIC PROFILE</span>
           <h3>{profile?.name || 'Pranav Mahajan'}</h3>
-          <p><b>@pranav1237</b> · {profile?.bio || 'AI/ML · Data · Software Engineering'}</p>
+          <p><b>@pranav1237</b> · Currently pursuing B.Tech in Computer Science at Bennett University, specializing in AI/ML.</p>
           <small>BUILDING IN PUBLIC · INDIA</small>
         </div>
       </div>
@@ -213,7 +224,9 @@ export default function Portfolio() {
     return () => window.clearInterval(refresh);
   }, []);
   const projectItems = liveProjects.length ? liveProjects : projects.map(p => ({ id: p[1], title: p[0], name: p[1], language: p[2], topics: [p[2].toLowerCase()], description: p[3], url: 'https://github.com/pranav1237/' + p[1], stars: null, forks: null, updatedAt: null }));
-  const visibleProjects = projectItems.filter(p => filter === 'ALL' || categoryFor(p) === filter);
+  const pinnedProjects = projectItems.filter(p => p.pinned || p.isPinned || p.featured);
+  const featuredProjectItems = (pinnedProjects.length ? pinnedProjects : projectItems).slice(0, 6);
+  const visibleProjects = featuredProjectItems.filter(p => filter === 'ALL' || categoryFor(p) === filter);
   useEffect(() => {
     if (shouldReduceMotion || visibleProjects.length < 2) return;
     const timer = window.setInterval(() => setProjectIndex(index => (index + 1) % visibleProjects.length), 6500);
@@ -246,7 +259,7 @@ export default function Portfolio() {
         </motion.div>
       </section>
 
-      <div className="ticker" aria-label="Technology toolkit">{[...skills,...skills].map((s,i)=><span key={i}>{s}　✳　</span>)}</div>
+      <div className="ticker" aria-label="Technology toolkit"><div className="ticker-track">{[...skills,...skills].map((s,i)=><span key={i}>{s}<i aria-hidden="true">✳</i></span>)}</div></div>
 
       <Reveal className="intro intro-strip"><span>01 / APPROACH</span><div><h2>Data in.<br/><em>Systems out.</em></h2><p>Analytics, AI and frontend engineering — with a bias toward useful work, clear thinking and thoughtful execution.</p></div></Reveal>
 
@@ -268,7 +281,8 @@ export default function Portfolio() {
               {visibleProjects.length ? <motion.div key={visibleProjects[projectIndex % visibleProjects.length].id} className="carousel-slide" initial={shouldReduceMotion ? false : { opacity: 0, y: '14%', clipPath: 'inset(100% 0 0 0)', scale: 1.025 }} animate={{ opacity: 1, y: '0%', clipPath: 'inset(0 0 0 0)', scale: 1 }} exit={shouldReduceMotion ? undefined : { opacity: 0, y: '-12%', clipPath: 'inset(0 0 100% 0)', scale: .985 }} transition={{ duration: shouldReduceMotion ? 0 : .72, ease: [0.76,0,0.24,1] }}>
                 <span className="slide-ghost">{String((projectIndex % visibleProjects.length)+1).padStart(2,'0')}</span>
                 <span className="slide-orbit slide-orbit-one" /><span className="slide-orbit slide-orbit-two" />
-                <div className="slide-caption"><span>{categoryFor(visibleProjects[projectIndex % visibleProjects.length])} / {visibleProjects[projectIndex % visibleProjects.length].language || 'PROJECT'}</span><span>PRANAV MAHAJAN — WORKS</span></div>
+                <div className="slide-spec-card"><span>TECHNICAL SPEC / {visibleProjects[projectIndex % visibleProjects.length].language || categoryFor(visibleProjects[projectIndex % visibleProjects.length])}</span><strong>{visibleProjects[projectIndex % visibleProjects.length].title}</strong><p>{visibleProjects[projectIndex % visibleProjects.length].description}</p><small>STACK · {(visibleProjects[projectIndex % visibleProjects.length].topics || []).slice(0, 4).join(' / ') || categoryFor(visibleProjects[projectIndex % visibleProjects.length])}</small></div>
+                <div className="slide-caption"><span>{categoryFor(visibleProjects[projectIndex % visibleProjects.length])} / {visibleProjects[projectIndex % visibleProjects.length].language || 'PROJECT'}</span><span>SOFTWARE / PRANAV MAHAJAN — WORKS</span></div>
                 <div className="slide-center-mark">P<span>— / BUILD LOG</span></div>
               </motion.div> : <div className="carousel-empty">No projects in this category yet.</div>}
             </AnimatePresence>
