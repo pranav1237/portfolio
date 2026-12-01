@@ -220,7 +220,7 @@ export default function Portfolio() {
     return () => window.clearInterval(timer);
   }, [visibleProjects.length, shouldReduceMotion]);
 
-  return <div className={light ? 'page light-theme' : 'page'} id="top'>
+  return <div className={light ? 'page light-theme' : 'page'} id="top">
     <ParticleBackground />
     <CustomCursor />
     <motion.div className="progress" style={{ scaleX: scale }} />
