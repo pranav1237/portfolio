@@ -57,6 +57,8 @@ export default function ParticleFaceScene({ light = false }) {
       const targets = [];
       const colors = [];
       const sizes = [];
+      const luminances = [];
+      const hover = [];
 
       for (let y = 0; y < height; y += 2) {
         for (let x = 0; x < width; x += 2) {
@@ -82,6 +84,8 @@ export default function ParticleFaceScene({ light = false }) {
           const detail = 0.24 + warm * 0.76;
           colors.push(detail * (0.82 + warm * 0.18), detail * (0.72 + warm * 0.16), detail * (0.55 + warm * 0.12));
           sizes.push(0.65 + Math.random() * 0.8);
+          luminances.push(luminance);
+          hover.push(0);
         }
       }
 
@@ -91,6 +95,8 @@ export default function ParticleFaceScene({ light = false }) {
       geometry.setAttribute('aTarget', new THREE.Float32BufferAttribute(targets, 3));
       geometry.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
       geometry.setAttribute('aSize', new THREE.Float32BufferAttribute(sizes, 1));
+      geometry.setAttribute('aLuminance', new THREE.Float32BufferAttribute(luminances, 1));
+      geometry.setAttribute('aHover', new THREE.Float32BufferAttribute(hover, 1));
 
       const material = new THREE.ShaderMaterial({
         transparent: true,
@@ -101,28 +107,39 @@ export default function ParticleFaceScene({ light = false }) {
         vertexShader: `
           attribute vec3 aTarget;
           attribute float aSize;
+          attribute float aLuminance;
+          attribute float aHover;
           uniform float uPixelRatio;
           uniform float uTime;
           uniform float uLightMode;
           varying vec3 vColor;
           varying float vAlpha;
+          varying float vHover;
           void main() {
-            vColor = mix(color, vec3(0.16, 0.145, 0.115), uLightMode);
+            vec3 ink = vec3(31.0, 28.0, 24.0) / 255.0;
+            vec3 bronze = vec3(140.0, 122.0, 91.0) / 255.0;
+            vColor = mix(mix(color, ink, uLightMode), bronze, aHover * uLightMode);
+            float lightDetail = 1.0 - aLuminance;
+            float lightSize = mix(0.16, 1.0, smoothstep(0.12, 0.82, lightDetail));
+            float lightAlpha = mix(0.05, 0.95, smoothstep(0.08, 0.86, lightDetail));
             vec3 p = position;
             vec4 mv = modelViewMatrix * vec4(p, 1.0);
             gl_Position = projectionMatrix * mv;
-            gl_PointSize = clamp(aSize * uPixelRatio * (2.0 + 13.0 / -mv.z), 1.0, 5.0 * uPixelRatio);
-            vAlpha = smoothstep(1.0, 7.5, -mv.z) * 0.92;
+            float sizeFactor = mix(1.0, lightSize, uLightMode);
+            gl_PointSize = clamp(aSize * sizeFactor * uPixelRatio * (2.0 + 13.0 / -mv.z), 0.35, 5.0 * uPixelRatio);
+            vAlpha = smoothstep(1.0, 7.5, -mv.z) * mix(0.92, lightAlpha, uLightMode);
+            vHover = aHover;
           }`,
         fragmentShader: `
           varying vec3 vColor;
           varying float vAlpha;
+          varying float vHover;
           void main() {
             float d = length(gl_PointCoord - 0.5);
             float glow = 1.0 - smoothstep(0.12, 0.5, d);
             float core = 1.0 - smoothstep(0.0, 0.16, d);
             if (glow < 0.02) discard;
-            gl_FragColor = vec4(vColor * (0.7 + core * 0.9), glow * vAlpha * mix(0.88, 0.96, 1.0));
+            gl_FragColor = vec4(vColor * (0.78 + core * 0.55), glow * vAlpha);
           }`
       });
       points = new THREE.Points(geometry, material);
@@ -137,6 +154,7 @@ export default function ParticleFaceScene({ light = false }) {
         if (reducedMotion && ready) {
           geometry.attributes.position.array.set(geometry.attributes.aTarget.array);
           geometry.attributes.position.needsUpdate = true;
+        geometry.attributes.aHover.needsUpdate = true;
           renderer.render(scene, camera);
         }
       }
@@ -175,6 +193,7 @@ export default function ParticleFaceScene({ light = false }) {
       if (ready && geometry) {
         const positions = geometry.attributes.position.array;
         const targets = geometry.attributes.aTarget.array;
+        const hover = geometry.attributes.aHover.array;
         const ease = reducedMotion ? 1 : 0.12;
         pointer.x += (pointer.tx - pointer.x) * 0.075;
         pointer.y += (pointer.ty - pointer.y) * 0.075;
@@ -188,6 +207,7 @@ export default function ParticleFaceScene({ light = false }) {
           // tiny local shimmer; it must never push a visible hole into the face.
           const influence = interaction ? Math.max(0, 1 - distance / 0.78) : 0;
           const force = influence * influence * 0.145;
+          hover[i / 3] += (influence - hover[i / 3]) * 0.16;
           const targetX = targets[i] + (distance > 0.001 ? dx / distance : 0) * force;
           const targetY = targets[i + 1] + (distance > 0.001 ? dy / distance : 0) * force + wave;
           const targetZ = targets[i + 2] + influence * 0.028;
