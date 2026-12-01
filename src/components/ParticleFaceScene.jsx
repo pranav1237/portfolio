@@ -181,11 +181,13 @@ export default function ParticleFaceScene() {
           const dy = targets[i + 1] - pointer.y * 2.05;
           const distance = Math.sqrt(dx * dx + dy * dy);
           const interaction = pointer.active && !reducedMotion ? 1 : 0;
-          const influence = interaction ? Math.max(0, 1 - distance / 0.82) : 0;
-          const force = influence * influence * 0.22;
+          // Keep the portrait's source shape dominant. Pointer motion adds only a
+          // tiny local shimmer; it must never push a visible hole into the face.
+          const influence = interaction ? Math.max(0, 1 - distance / 0.38) : 0;
+          const force = influence * influence * 0.038;
           const targetX = targets[i] + (distance > 0.001 ? dx / distance : 0) * force;
           const targetY = targets[i + 1] + (distance > 0.001 ? dy / distance : 0) * force + wave;
-          const targetZ = targets[i + 2] + influence * 0.035;
+          const targetZ = targets[i + 2] + influence * 0.008;
           positions[i] += (targetX - positions[i]) * ease;
           positions[i + 1] += (targetY - positions[i + 1]) * ease;
           positions[i + 2] += (targetZ - positions[i + 2]) * ease;
