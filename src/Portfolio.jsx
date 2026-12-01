@@ -1,8 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion, useScroll, useSpring } from 'framer-motion';
 import './styles.css';
-import ParticleBackground from './components/ParticleBackground.jsx';
-import CustomCursor from './components/CustomCursor.jsx';
 
 const portrait = '/ezmaker_cabc36d0da9eb2aa3bc5eabb1113cfd1.png';
 const skills = ['Python','SQL','Java','C++','JavaScript','React','Node.js','Pandas','NumPy','Scikit-learn','Machine Learning','Agentic AI','LangChain','LangGraph','CrewAI','Power BI','Tableau','Excel','Git'];
@@ -117,7 +115,7 @@ function useSafeReveal() {
 
 function Reveal({ children, className = '', id }) {
   const { ref, visible, reduceMotion } = useSafeReveal();
-  return <motion.section ref={ref} id={id} className={className} initial={reduceMotion ? false : { opacity: 0, y: 26 }} animate={visible ? { opacity: 1, y: 0 } : { opacity: 0, y: 26 }} transition={{ duration: reduceMotion ? 0 : 0.65, ease: [0.22, 1, 0.36, 1] }}>{children}</motion.section>;
+  return <motion.section ref={ref} id={id} className={className} initial={reduceMotion ? false : { opacity: 0, y: 48, rotateX: 2.5, clipPath: 'inset(0 0 12% 0)' }} animate={visible ? { opacity: 1, y: 0, rotateX: 0, clipPath: 'inset(0 0 0% 0)' } : { opacity: 0, y: 48, rotateX: 2.5, clipPath: 'inset(0 0 12% 0)' }} transition={{ duration: reduceMotion ? 0 : 0.9, ease: [0.2, 0.75, 0.25, 1] }} style={{ transformPerspective: 1100 }}>{children}</motion.section>;
 }
 
 function RevealItem({ children, className = '', delay = 0 }) {
@@ -186,7 +184,7 @@ export default function Portfolio() {
   const scale = shouldReduceMotion ? scrollYProgress : springScale;
   const [filter, setFilter] = useState('ALL');
   const [projectIndex, setProjectIndex] = useState(0);
-  const [light, setLight] = useState(false);
+  const [light, setLight] = useState(true);
   const [liveProjects, setLiveProjects] = useState([]);
   const [githubProfile, setGithubProfile] = useState(null);
   const [projectsLoading, setProjectsLoading] = useState(true);
@@ -221,8 +219,6 @@ export default function Portfolio() {
   }, [visibleProjects.length, shouldReduceMotion]);
 
   return <div className={light ? 'page light-theme' : 'page'} id="top">
-    <ParticleBackground />
-    <CustomCursor />
     <motion.div className="progress" style={{ scaleX: scale }} />
     <Header light={light} setLight={setLight} />
     <main>
@@ -236,11 +232,9 @@ export default function Portfolio() {
           <div className="meta">GREATER DELHI AREA · INDIA　 /　 PYTHON · SQL · AGENTIC AI</div>
           <div className="hero-proof" aria-label="Areas of focus"><span><b>01</b> INTELLIGENT SYSTEMS</span><span><b>02</b> DATA & INSIGHTS</span><span><b>03</b> PRODUCT ENGINEERING</span></div>
         </motion.div>
-        <motion.div className="portrait" initial={shouldReduceMotion ? false : { opacity: 0, scale: .97 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: shouldReduceMotion ? 0 : 1, delay: shouldReduceMotion ? 0 : .15 }}>
+        <motion.div className="portrait" initial={shouldReduceMotion ? false : { opacity: 0, scale: .94, rotateY: -9, y: 24 }} animate={{ opacity: 1, scale: 1, rotateY: 0, y: 0 }} whileHover={shouldReduceMotion ? undefined : { rotateY: 5, rotateX: -2, scale: 1.018, transition: { duration: .45 } }} transition={{ duration: shouldReduceMotion ? 0 : 1.2, delay: shouldReduceMotion ? 0 : .15, ease: [0.2, 0.75, 0.25, 1] }}>
           <img src={portrait} alt="Portrait of Pranav Mahajan" fetchPriority="high"/>
-          <div className="portrait-orbit" aria-hidden="true"><span>AI / ML</span><span>DATA</span><span>BUILD • LEARN • SHIP</span></div>
           <span>PORTRAIT / 001</span><small>COMPUTER SCIENCE & ENGINEERING</small>
-          <div className="portrait-mark">PM<span>— 01</span></div>
         </motion.div>
       </section>
 
@@ -265,7 +259,6 @@ export default function Portfolio() {
             <AnimatePresence mode="wait">
               {visibleProjects.length ? <motion.div key={visibleProjects[projectIndex % visibleProjects.length].id} className="carousel-slide" initial={shouldReduceMotion ? false : { opacity: 0, y: '14%', clipPath: 'inset(100% 0 0 0)', scale: 1.025 }} animate={{ opacity: 1, y: '0%', clipPath: 'inset(0 0 0 0)', scale: 1 }} exit={shouldReduceMotion ? undefined : { opacity: 0, y: '-12%', clipPath: 'inset(0 0 100% 0)', scale: .985 }} transition={{ duration: shouldReduceMotion ? 0 : .72, ease: [0.76,0,0.24,1] }}>
                 <span className="slide-ghost">{String((projectIndex % visibleProjects.length)+1).padStart(2,'0')}</span>
-                <span className="slide-orbit slide-orbit-one" /><span className="slide-orbit slide-orbit-two" />
                 <div className="slide-caption"><span>{categoryFor(visibleProjects[projectIndex % visibleProjects.length])} / {visibleProjects[projectIndex % visibleProjects.length].language || 'PROJECT'}</span><span>PRANAV MAHAJAN — WORKS</span></div>
                 <div className="slide-center-mark">P<span>— / BUILD LOG</span></div>
               </motion.div> : <div className="carousel-empty">No projects in this category yet.</div>}
