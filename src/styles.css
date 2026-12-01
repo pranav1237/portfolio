@@ -837,3 +837,45 @@ main { max-width:1240px; }
  .carousel-slide:before,.carousel-slide:after { animation:none!important; }
  .role:hover,.certificate:hover,.skills span:hover,.contact-links a:hover { transform:none; }
 }
+
+
+/* Theme mapping: light-theme is the default warm light mode; toggle switches to forest charcoal. */
+.page.light-theme {
+ --bg:#f7f8f6;--panel:#ffffff;--panel-hover:#eef2ed;--text:#202720;--muted:#69736b;--soft:#879087;
+ --line:rgba(37,54,42,.14);--accent:#71866f;--accent-soft:rgba(113,134,111,.12);
+ background:#f7f8f6!important;color:#202720!important;
+}
+.page:not(.light-theme) {
+ --bg:#19231d;--panel:#222f26;--panel-hover:#2b3a30;--text:#edf2eb;--muted:#b2bdb1;--soft:#89998b;
+ --line:rgba(226,236,224,.16);--accent:#b8c9ae;--accent-soft:rgba(184,201,174,.12);
+ background:#19231d!important;color:#edf2eb!important;
+}
+.page:not(.light-theme) .header { background:rgba(25,35,29,.9); }
+.page:not(.light-theme) .brand b { background:#2b3b2e;color:#d9e6d3; }
+.page:not(.light-theme) .hero h1,.page:not(.light-theme) .work-carousel-copy h3,.page:not(.light-theme) .certificate h3 { color:#edf2eb; }
+.page:not(.light-theme) .hero h1 em,.page:not(.light-theme) .intro h2 em,.page:not(.light-theme) .section h2 em,.page:not(.light-theme) .contact h2 em { color:#b5c5ae; }
+.page:not(.light-theme) .eyebrow { background:#26352a;border-color:#3a4b3c;color:#c4d2bd; }
+.page:not(.light-theme) .eyebrow i:last-child { color:#c4d2bd; }
+.page:not(.light-theme) .kicker,.page:not(.light-theme) .section header>span,.page:not(.light-theme) .intro>span,.page:not(.light-theme) .contact>div>span { color:#a3b39f; }
+.page:not(.light-theme) .hero-copy>p,.page:not(.light-theme) .intro p,.page:not(.light-theme) .section header p,.page:not(.light-theme) .contact p { color:#b2bdb1; }
+.page:not(.light-theme) .primary,.page:not(.light-theme) .github-profile-button { background:#c4d2bd;color:#1b281e;border-color:#c4d2bd; }
+.page:not(.light-theme) .secondary { background:#222f26;color:#e5eee2;border-color:#425344; }
+.page:not(.light-theme) .portrait { background:#26352a;box-shadow:18px 18px 0 #253429; }
+.page:not(.light-theme) .portrait:before { border-color:#465b49; }
+.page:not(.light-theme) .work-carousel,.page:not(.light-theme) .work-carousel-info,.page:not(.light-theme) .github-profile-card,.page:not(.light-theme) .github-metric,.page:not(.light-theme) .certificate,.page:not(.light-theme) .about>div,.page:not(.light-theme) .linkedin-card { background:#222f26;border-color:#3a4b3c; }
+.page:not(.light-theme) .work-carousel-visual,.page:not(.light-theme) .carousel-slide { background:linear-gradient(135deg,#26352a,#344638 52%,#202d24); }
+.page:not(.light-theme) .carousel-slide:before { border-color:rgba(221,235,214,.24); }
+.page:not(.light-theme) .carousel-slide:after { background:linear-gradient(145deg,#e7eee1,#a9bda3 40%,#617a64); }
+.page:not(.light-theme) .slide-ghost { color:rgba(235,242,232,.07); }
+.page:not(.light-theme) .slide-center-mark { color:#edf2eb;background:rgba(25,35,29,.42);border-color:rgba(235,242,232,.2); }
+.page:not(.light-theme) .slide-caption,.page:not(.light-theme) .carousel-meta,.page:not(.light-theme) .work-carousel-copy p { color:#c2d0be; }
+.page:not(.light-theme) .carousel-round-cta { background:#c4d2bd;color:#1b281e; }
+.page:not(.light-theme) .carousel-controls button,.page:not(.light-theme) .contact-links a,.page:not(.light-theme) .github-shortcuts a { color:#d4e0d0;border-color:#425344; }
+.page:not(.light-theme) .tags span,.page:not(.light-theme) .skills span,.page:not(.light-theme) .filters button { background:#222f26;border-color:#425344;color:#c2d0be; }
+.page:not(.light-theme) .filters button.active,.page:not(.light-theme) .filters button:hover,.page:not(.light-theme) .skills span:hover,.page:not(.light-theme) .contact-links a:hover,.page:not(.light-theme) .github-shortcuts a:hover { background:#c4d2bd;color:#1b281e;border-color:#c4d2bd; }
+.page:not(.light-theme) .github-metric b { color:#d8e5d3; }
+.page:not(.light-theme) .certificate-featured { background:#2a3a2d;border-color:#4b624d; }
+.page:not(.light-theme) .role:hover { background:#222f26; }
+.page:not(.light-theme) .site-footer { color:#89998b;border-color:var(--line); }
+.page:not(.light-theme) .site-footer a { color:#c4d2bd; }
+@media(prefers-reduced-motion:reduce){.portrait:hover{transform:none!important}}
