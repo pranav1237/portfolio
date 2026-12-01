@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import './styles.css';
-import ParticleFaceScene from './components/ParticleFaceScene.jsx';
+const ParticleFaceScene = lazy(() => import('./components/ParticleFaceScene.jsx'));
 
 const skills = ['Python', 'SQL', 'Java', 'C++', 'JavaScript', 'React', 'Node.js', 'Pandas', 'NumPy', 'Scikit-learn', 'Machine Learning', 'Agentic AI', 'LangChain', 'LangGraph', 'CrewAI', 'Power BI', 'Tableau', 'Excel', 'Git'];
 const roles = [
@@ -154,7 +154,7 @@ export default function Portfolio() {
           <div className="hero-footnote"><span>BASED IN GREATER DELHI, INDIA</span><span>PYTHON · AGENTIC AI · DATA</span></div>
         </div>
         <div className="hero-art">
-          <ParticleFaceScene />
+          <Suspense fallback={<div className="scene-loading" aria-hidden="true" />}><ParticleFaceScene /></Suspense>
           <div className="art-caption"><span>PRANAV / 001</span><span>IDENTITY IN MOTION</span></div>
         </div>
         <div className="hero-side-note">SCROLL TO EXPLORE <span>↓</span></div>
