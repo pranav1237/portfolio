@@ -442,3 +442,68 @@ main,.site-footer{max-width:1200px}
 .page.light-theme .header.scrolled{background:rgba(245,244,239,.86)}
 .page.light-theme .header nav a,.page.light-theme .theme,.page.light-theme .menu,.page.light-theme .brand span{color:#48545a}
 @media(max-width:800px){.custom-cursor{display:none}}
+
+
+/* Refined editorial finish: restrained charcoal, soft ambient motion, no neon/3D clutter. */
+:root{--bg-primary:#090909;--bg-secondary:#111;--accent-cyan:#c9c6bf;--accent-purple:#a5a29b;--accent-blue:#a5a29b;--text-primary:#f0eee9;--text-muted:#a5a29b;--card-bg:#111;--card-border:rgba(240,238,233,.14);--glow-cyan:none;--glow-purple:none}
+html{scroll-behavior:smooth;scroll-padding-top:88px;}
+body{background:#090909;color:#f0eee9;cursor:auto}
+.page,.page:not(.light-theme){--bg:#090909;--panel:rgba(255,255,255,.035);--panel-hover:rgba(255,255,255,.065);--text:#f0eee9;--muted:#a5a29b;--soft:#77746e;--line:rgba(240,238,233,.14);--accent:#c9c6bf;--accent-soft:rgba(240,238,233,.05);background:#090909;color:var(--text);overflow:clip}
+.page:after{content:"";position:fixed;inset:-18%;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 18% 18%,rgba(154,166,177,.075),transparent 36%),radial-gradient(ellipse at 82% 42%,rgba(180,170,151,.045),transparent 34%),radial-gradient(ellipse at 48% 88%,rgba(130,145,150,.04),transparent 38%);animation:ambientDrift 26s ease-in-out infinite alternate;will-change:transform}
+@keyframes ambientDrift{0%{transform:translate3d(-1.2%,0,0) scale(1)}50%{transform:translate3d(1%,1.2%,0) scale(1.025)}100%{transform:translate3d(-.5%,1.8%,0) scale(1.01)}}
+.page:before{opacity:.028;z-index:2}
+.page>*{z-index:3}
+.header{background:rgba(9,9,9,.72);border-bottom-color:transparent;backdrop-filter:blur(14px)}
+.header.scrolled{background:rgba(9,9,9,.88);border-color:var(--line);backdrop-filter:blur(18px)}
+.brand b{background:none;color:var(--text);border-color:var(--line);box-shadow:none}
+.brand span{color:var(--text)}
+.header nav a,.theme,.menu{color:var(--muted)}
+.header nav a:after{background:var(--text)}
+.header nav a:hover,.theme:hover{color:var(--text)}
+.hero h1{background:none;color:var(--text);letter-spacing:-.075em}
+.hero h1 em,.intro h2 em,.section h2 em,.contact h2 em{color:var(--muted);background:none}
+.hero-copy>p,.section header p,.contact p{color:var(--muted)}
+.eyebrow{border-color:var(--line);background:rgba(255,255,255,.018)}
+.status-dot{background:#a8b09e;box-shadow:0 0 9px rgba(168,176,158,.35)}
+.kicker,.eyebrow i:last-child,.section header>span,.intro>span,.contact>div>span{color:var(--muted)}
+.primary{background:var(--text);color:var(--bg);box-shadow:none;border:1px solid var(--text)}
+.primary:hover{box-shadow:none;transform:translateY(-2px)}
+.secondary{background:transparent;border-color:var(--line);color:var(--text)}
+.secondary:hover{border-color:var(--text);box-shadow:none;transform:translateY(-2px)}
+.hero-proof b{color:var(--text)}
+.portrait{border:1px solid var(--line);border-radius:2px;background:#111;box-shadow:14px 14px 0 rgba(240,238,233,.045)}
+.portrait:before{background:linear-gradient(145deg,rgba(255,255,255,.06),transparent 45%)}
+.portrait-orbit{opacity:.68}
+.ticker{border-color:var(--line);color:var(--muted)}
+.intro,.section,.contact{border-color:var(--line)}
+.role{border-color:var(--line);border-radius:2px;padding:22px 8px}
+.role:hover{background:rgba(255,255,255,.025);border-color:rgba(240,238,233,.28);transform:translateX(3px)}
+.role>small,.role-status.current{color:var(--muted)}
+.project{border:1px solid var(--line);border-radius:2px;background:var(--panel);backdrop-filter:none;transform:none;box-shadow:none;transition:transform .35s ease,border-color .3s,background .3s}
+.project:hover{transform:translateY(-4px);border-color:rgba(240,238,233,.35);box-shadow:none}
+.project label{border-radius:2px;background:rgba(255,255,255,.035);border-color:var(--line);color:var(--muted)}
+.filters button{border-radius:2px}
+.filters button.active,.filters button:hover{background:var(--text);color:var(--bg);border-color:var(--text)}
+.github-profile-card,.github-metric,.certificate,.about>div,.linkedin-card{border-radius:2px;background:var(--panel);border:1px solid var(--line);backdrop-filter:none}
+.github-profile-button,.linkedin-action{border-radius:2px;background:var(--text);border-color:var(--text);color:var(--bg)}
+.github-metric b{color:var(--text)}
+.github-shortcuts a,.contact-links a{border-radius:2px;border-color:var(--line);box-shadow:none}
+.github-shortcuts a:hover,.contact-links a:hover{background:rgba(255,255,255,.06);color:var(--text);border-color:rgba(240,238,233,.35);box-shadow:none}
+.skills span{border-radius:2px;background:var(--panel);border-color:var(--line);color:var(--muted)}
+.skills span:hover{background:var(--text);border-color:var(--text);color:var(--bg);box-shadow:none;transform:translateY(-2px)}
+.certificate:hover{border-color:rgba(240,238,233,.35);box-shadow:none}
+.work-carousel{border:1px solid var(--line);border-radius:2px;background:var(--panel)}
+.work-carousel-info,.github-profile-card,.github-metric,.certificate,.about>div{background:var(--panel)}
+.contact-links a{background:var(--panel)}
+.site-footer{border-color:var(--line);color:var(--muted)}
+.site-footer>span{background:none;color:var(--muted)}
+.progress{background:var(--text);height:2px}
+.custom-cursor{display:none!important}
+.page.light-theme{--bg:#e9e6df;--panel:rgba(255,255,255,.55);--panel-hover:#d5d1c8;--text:#171715;--muted:#57554f;--soft:#77736b;--line:rgba(23,23,21,.16);--accent:#44413a;background:#e9e6df;color:#171715}
+.page.light-theme:after{background:radial-gradient(ellipse at 18% 18%,rgba(92,110,116,.07),transparent 36%),radial-gradient(ellipse at 82% 42%,rgba(150,135,110,.045),transparent 34%)}
+.page.light-theme .hero h1{background:none;color:#171715}
+.page.light-theme .hero h1 em,.page.light-theme .intro h2 em,.page.light-theme .section h2 em,.page.light-theme .contact h2 em{background:none;color:#57554f}
+.page.light-theme .header.scrolled{background:rgba(233,230,223,.88)}
+.page.light-theme .header nav a,.page.light-theme .theme,.page.light-theme .menu,.page.light-theme .brand span{color:#57554f}
+@media(max-width:800px){.project:hover,.role:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.page:after{animation:none}.project,.role,.skills span,.primary,.secondary{transition:none!important}.project:hover,.role:hover,.skills span:hover,.primary:hover,.secondary:hover{transform:none!important}}
