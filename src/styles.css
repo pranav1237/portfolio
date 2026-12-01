@@ -641,3 +641,35 @@ body::before{display:none!important}
 @media(max-width:520px) {
   .portfolio-shell.light-theme .hero-art {min-height:350px;border-radius:3px}
 }
+
+
+/* Requested light-mode finish: paper #E7E5DF, ink CTAs and restrained bronze. */
+.portfolio-shell.light-theme {
+  background-color:#E7E5DF;
+  background-image:
+    radial-gradient(ellipse at 78% 18%,rgba(140,122,91,.10),transparent 36%),
+    linear-gradient(135deg,#ECEAE4 0%,#E7E5DF 58%,#E2E0D9 100%);
+}
+.portfolio-shell.light-theme .hero-art {
+  background:
+    radial-gradient(ellipse at 50% 46%,rgba(140,122,91,.16),transparent 58%),
+    linear-gradient(145deg,rgba(255,255,255,.58),rgba(221,217,207,.38));
+}
+.portfolio-shell.light-theme .hero-art::before {
+  border-color:rgba(140,122,91,.20);
+  box-shadow:0 0 76px rgba(140,122,91,.10),inset 0 0 62px rgba(140,122,91,.045);
+}
+.portfolio-shell.light-theme .hero-content .actions a.secondary,
+.portfolio-shell.light-theme .actions a.secondary {
+  color:#1F1C18 !important;
+  border:1px solid rgba(31,28,24,.25) !important;
+  background:rgba(255,255,255,.28) !important;
+  text-shadow:none;
+  box-shadow:none;
+}
+.portfolio-shell.light-theme .hero-content .actions a.secondary:hover,
+.portfolio-shell.light-theme .actions a.secondary:hover {
+  color:#1F1C18 !important;
+  border-color:rgba(31,28,24,.48) !important;
+  background:rgba(255,255,255,.62) !important;
+}
