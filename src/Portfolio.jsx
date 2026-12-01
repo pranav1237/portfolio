@@ -233,6 +233,10 @@ export default function Portfolio() {
           <div className="actions"><a className="primary" href="#projects">Explore my work <span>↘</span></a><a className="secondary" href="#github">GitHub profile <span>↗</span></a><a className="secondary" href="#contact">Get in touch <span>↗</span></a></div>
           <div className="meta">GREATER DELHI AREA · INDIA　 /　 PYTHON · SQL · AGENTIC AI</div>
           <div className="hero-proof" aria-label="Areas of focus"><span><b>01</b> INTELLIGENT SYSTEMS</span><span><b>02</b> DATA & INSIGHTS</span><span><b>03</b> PRODUCT ENGINEERING</span></div>
+          <div className="hero-skill-slider" aria-label="Animated skills">
+            <span className="hero-skill-label">CURRENT TOOLKIT <i>— SELECTED SKILLS</i></span>
+            <div className="hero-skill-window"><div className="hero-skill-track">{[...skills, ...skills].map((skill, index) => <span key={skill + index}>{skill}<b>✳</b></span>)}</div></div>
+          </div>
         </motion.div>
         <motion.div className="portrait hero-art" initial={shouldReduceMotion ? false : { opacity: 0, scale: .97 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: shouldReduceMotion ? 0 : 1, delay: shouldReduceMotion ? 0 : .15 }}>
           <img className="portrait-fallback" src={portrait} alt="Portrait of Pranav Mahajan" fetchPriority="high"/><Suspense fallback={<div className="scene-loading" aria-hidden="true" />}><ParticleFaceScene light={light} /></Suspense>
