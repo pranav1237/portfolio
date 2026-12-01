@@ -100,7 +100,10 @@ export default function ParticleFaceScene() {
 
     const image = new Image();
     image.onload = () => {
-      if (!disposed) makeParticles(image);
+      if (!disposed) {
+        makeParticles(image);
+        if (reducedMotion && ready) renderer.render(scene, camera);
+      }
     };
     image.onerror = () => {
       host.dataset.fallback = 'true';
@@ -115,8 +118,9 @@ export default function ParticleFaceScene() {
       camera.position.z = width < 520 ? 8.1 : 7.4;
       camera.updateProjectionMatrix();
     };
-    const observer = new ResizeObserver(resize);
-    observer.observe(host);
+    const observer = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(resize) : null;
+    observer?.observe(host);
+    window.addEventListener('resize', resize, { passive: true });
     resize();
 
     const onPointerMove = (event) => {
@@ -158,7 +162,8 @@ export default function ParticleFaceScene() {
     return () => {
       disposed = true;
       cancelAnimationFrame(frame);
-      observer.disconnect();
+      observer?.disconnect();
+      window.removeEventListener('resize', resize);
       host.removeEventListener('pointermove', onPointerMove);
       geometry?.dispose();
       points?.material?.dispose();
