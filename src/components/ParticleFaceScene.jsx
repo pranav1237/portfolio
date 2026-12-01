@@ -64,7 +64,7 @@ export default function ParticleFaceScene() {
           const g = pixels[index + 1] / 255;
           const b = pixels[index + 2] / 255;
           const luminance = (r * 0.2126 + g * 0.7152 + b * 0.0722);
-          if (alpha < 0.15 || luminance < 0.018) continue;
+          if (alpha < 0.08) continue; // Keep dark hair, eyes, eyebrows and other defining facial detail.
 
           const nx = x / width - 0.5;
           const ny = 0.5 - y / height;
@@ -74,11 +74,7 @@ export default function ParticleFaceScene() {
           const targetZ = depth + (Math.random() - 0.5) * 0.1;
 
           targets.push(targetX, targetY, targetZ);
-          positions.push(
-            targetX * (1.8 + Math.random() * 1.6),
-            targetY * (1.8 + Math.random() * 1.6),
-            targetZ + (Math.random() - 0.5) * 4.8
-          );
+          positions.push(targetX, targetY, targetZ); // Start as the complete, correctly formed portrait.
 
           const warm = Math.min(1, Math.max(0, luminance * 1.35));
           const detail = 0.24 + warm * 0.76;
@@ -161,6 +157,7 @@ export default function ParticleFaceScene() {
     resize();
 
     const onPointerMove = (event) => {
+      pointer.active = true;
       const rect = host.getBoundingClientRect();
       pointer.tx = ((event.clientX - rect.left) / rect.width - 0.5) * 2;
       pointer.ty = -((event.clientY - rect.top) / rect.height - 0.5) * 2;
@@ -175,7 +172,7 @@ export default function ParticleFaceScene() {
       if (ready && geometry) {
         const positions = geometry.attributes.position.array;
         const targets = geometry.attributes.aTarget.array;
-        const ease = reducedMotion ? 1 : 0.035;
+        const ease = reducedMotion ? 1 : 0.12;
         pointer.x += (pointer.tx - pointer.x) * 0.075;
         pointer.y += (pointer.ty - pointer.y) * 0.075;
         for (let i = 0; i < positions.length; i += 3) {
@@ -183,19 +180,20 @@ export default function ParticleFaceScene() {
           const dx = targets[i] - pointer.x * 1.72;
           const dy = targets[i + 1] - pointer.y * 2.05;
           const distance = Math.sqrt(dx * dx + dy * dy);
-          const influence = reducedMotion ? 0 : Math.max(0, 1 - distance / 0.72);
-          const force = influence * influence * 0.58;
+          const interaction = pointer.active && !reducedMotion ? 1 : 0;
+          const influence = interaction ? Math.max(0, 1 - distance / 0.82) : 0;
+          const force = influence * influence * 0.22;
           const targetX = targets[i] + (distance > 0.001 ? dx / distance : 0) * force;
           const targetY = targets[i + 1] + (distance > 0.001 ? dy / distance : 0) * force + wave;
-          const targetZ = targets[i + 2] + influence * 0.07;
+          const targetZ = targets[i + 2] + influence * 0.035;
           positions[i] += (targetX - positions[i]) * ease;
           positions[i + 1] += (targetY - positions[i + 1]) * ease;
           positions[i + 2] += (targetZ - positions[i + 2]) * ease;
         }
         geometry.attributes.position.needsUpdate = true;
         points.material.uniforms.uTime.value = elapsed;
-        portrait.rotation.y = pointer.x + (reducedMotion ? 0 : Math.sin(elapsed * 0.2) * 0.018);
-        portrait.rotation.x = pointer.y;
+        portrait.rotation.y = (pointer.active ? pointer.x * 0.045 : 0) + (reducedMotion ? 0 : Math.sin(elapsed * 0.2) * 0.008);
+        portrait.rotation.x = pointer.active ? pointer.y * 0.025 : 0;
       }
       renderer.render(scene, camera);
       if (!reducedMotion) frame = requestAnimationFrame(render);
