@@ -150,9 +150,9 @@ function GitHubProfilePanel({ profile, repositories }) {
     return Number.isFinite(updated) && Date.now() - updated <= 90 * 24 * 60 * 60 * 1000;
   }).length;
   const metrics = [
-    { label: 'PUBLIC REPOSITORIES', value: profile?.publicRepos ?? repositories.length ?? '—' },
+    { label: 'PUBLIC REPOS', value: profile?.publicRepos ?? repositories.length ?? '—' },
     { label: 'TOP LANGUAGES', value: topLanguages },
-    { label: 'ACTIVE REPOSITORIES · 90D', value: activeRepositories },
+    { label: 'ACTIVE (90D)', value: activeRepositories },
     { label: 'STARS ON PUBLIC REPOS', value: totalStars }
   ];
 
@@ -324,6 +324,6 @@ export default function Portfolio() {
 
       <Reveal id="contact" className="contact contact-section"><div><span>08 / CONTACT</span><h2>Let’s make<br/><em>something matter.</em></h2><p>Open to internships and project opportunities across software engineering, AI/ML and data analytics.</p></div><div className="contact-links"><a href="mailto:pranavmahajan.4122005@gmail.com">EMAIL ME <span>↗</span></a><a href="https://www.linkedin.com/in/pranav-mahajan-673283323/" target="_blank" rel="noreferrer">LINKEDIN <span>↗</span></a><a href="https://github.com/pranav1237" target="_blank" rel="noreferrer">GITHUB <span>↗</span></a><a href="/Pranav_Mahajan_Resume.docx">RESUME <span>↗</span></a></div></Reveal>
     </main>
-    <footer className="site-footer"><span>© {new Date().getFullYear()} PRANAV MAHAJAN</span><a href="#top">BACK TO TOP ↑</a></footer>
+    <footer className="site-footer"><div className="footer-inner"><span>© {new Date().getFullYear()} PRANAV MAHAJAN</span><a href="#top">BACK TO TOP ↑</a></div></footer>
   </div>;
 }
