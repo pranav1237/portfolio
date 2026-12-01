@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 
-const PORTRAIT_SRC = '/ezmaker_cabc36d0da9eb2aa3bc5eabb1113cfd1.png';
+const PORTRAIT_SRC = '/portrait-reference.jpg.b64';
 
 export default function ParticleFaceScene() {
   const hostRef = useRef(null);
@@ -142,7 +142,7 @@ export default function ParticleFaceScene() {
       }
     };
     image.onerror = () => { host.dataset.fallback = 'true'; };
-    image.src = PORTRAIT_SRC;
+    fetch(PORTRAIT_SRC).then((response) => { if (!response.ok) throw new Error('Portrait asset unavailable'); return response.text(); }).then((encoded) => { if (!disposed) image.src = `data:image/jpeg;base64,${encoded.trim()}`; }).catch(() => { host.dataset.fallback = 'true'; });
 
     const resize = () => {
       const w = Math.max(1, host.clientWidth);
@@ -161,8 +161,8 @@ export default function ParticleFaceScene() {
 
     const onPointerMove = (event) => {
       const rect = host.getBoundingClientRect();
-      pointer.tx = ((event.clientX - rect.left) / rect.width - 0.5) * 0.18;
-      pointer.ty = ((event.clientY - rect.top) / rect.height - 0.5) * 0.12;
+      pointer.tx = ((event.clientX - rect.left) / rect.width - 0.5) * 2;
+      pointer.ty = -((event.clientY - rect.top) / rect.height - 0.5) * 2;
     };
     const onPointerLeave = () => { pointer.tx = 0; pointer.ty = 0; };
     host.addEventListener('pointermove', onPointerMove, { passive: true });
@@ -174,17 +174,25 @@ export default function ParticleFaceScene() {
       if (ready && geometry) {
         const positions = geometry.attributes.position.array;
         const targets = geometry.attributes.aTarget.array;
-        const ease = reducedMotion ? 1 : 0.022;
+        const ease = reducedMotion ? 1 : 0.035;
+        pointer.x += (pointer.tx - pointer.x) * 0.075;
+        pointer.y += (pointer.ty - pointer.y) * 0.075;
         for (let i = 0; i < positions.length; i += 3) {
           const wave = reducedMotion ? 0 : Math.sin(elapsed * 0.45 + i * 0.017) * 0.012;
-          positions[i] += (targets[i] - positions[i]) * ease;
-          positions[i + 1] += (targets[i + 1] + wave - positions[i + 1]) * ease;
-          positions[i + 2] += (targets[i + 2] - positions[i + 2]) * ease;
+          const dx = targets[i] - pointer.x * 1.72;
+          const dy = targets[i + 1] - pointer.y * 2.05;
+          const distance = Math.sqrt(dx * dx + dy * dy);
+          const influence = reducedMotion ? 0 : Math.max(0, 1 - distance / 0.72);
+          const force = influence * influence * 0.58;
+          const targetX = targets[i] + (distance > 0.001 ? dx / distance : 0) * force;
+          const targetY = targets[i + 1] + (distance > 0.001 ? dy / distance : 0) * force + wave;
+          const targetZ = targets[i + 2] + influence * 0.32;
+          positions[i] += (targetX - positions[i]) * ease;
+          positions[i + 1] += (targetY - positions[i + 1]) * ease;
+          positions[i + 2] += (targetZ - positions[i + 2]) * ease;
         }
         geometry.attributes.position.needsUpdate = true;
         points.material.uniforms.uTime.value = elapsed;
-        pointer.x += (pointer.tx - pointer.x) * 0.025;
-        pointer.y += (pointer.ty - pointer.y) * 0.025;
         portrait.rotation.y = pointer.x + (reducedMotion ? 0 : Math.sin(elapsed * 0.2) * 0.018);
         portrait.rotation.x = pointer.y;
       }
