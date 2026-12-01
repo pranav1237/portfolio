@@ -199,15 +199,39 @@ export default function ParticleFaceScene({ light = false }) {
     window.addEventListener('resize', resize, { passive: true });
     resize();
 
-    const onPointerMove = (event) => {
-      pointer.active = true;
+    const updatePointer = (clientX, clientY) => {
       const rect = host.getBoundingClientRect();
-      pointer.tx = ((event.clientX - rect.left) / rect.width - 0.5) * 2;
-      pointer.ty = -((event.clientY - rect.top) / rect.height - 0.5) * 2;
+      if (!rect.width || !rect.height) return;
+      pointer.active = true;
+      pointer.tx = ((clientX - rect.left) / rect.width - 0.5) * 2;
+      pointer.ty = -((clientY - rect.top) / rect.height - 0.5) * 2;
     };
-    const onPointerLeave = () => { pointer.active = false; pointer.tx = 0; pointer.ty = 0; };
+    const onPointerMove = (event) => updatePointer(event.clientX, event.clientY);
+    const onPointerDown = (event) => updatePointer(event.clientX, event.clientY);
+    const onTouchStart = (event) => {
+      const touch = event.touches?.[0];
+      if (touch) updatePointer(touch.clientX, touch.clientY);
+    };
+    const onTouchMove = (event) => {
+      const touch = event.touches?.[0];
+      if (touch) updatePointer(touch.clientX, touch.clientY);
+    };
+    const onPointerRelease = () => {
+      // Let the render loop ease the point cloud back to its undisturbed portrait.
+      pointer.active = false;
+      pointer.tx = 0;
+      pointer.ty = 0;
+    };
     host.addEventListener('pointermove', onPointerMove, { passive: true });
-    host.addEventListener('pointerleave', onPointerLeave, { passive: true });
+    host.addEventListener('pointerdown', onPointerDown, { passive: true });
+    host.addEventListener('mousemove', onPointerMove, { passive: true });
+    host.addEventListener('pointerup', onPointerRelease, { passive: true });
+    host.addEventListener('pointercancel', onPointerRelease, { passive: true });
+    host.addEventListener('pointerleave', onPointerRelease, { passive: true });
+    host.addEventListener('touchstart', onTouchStart, { passive: true });
+    host.addEventListener('touchmove', onTouchMove, { passive: true });
+    host.addEventListener('touchend', onPointerRelease, { passive: true });
+    host.addEventListener('touchcancel', onPointerRelease, { passive: true });
 
     const render = () => {
       if (disposed) return;
@@ -227,7 +251,8 @@ export default function ParticleFaceScene({ light = false }) {
           const interaction = pointer.active && !reducedMotion ? 1 : 0;
           // Keep the portrait's source shape dominant. Pointer motion adds only a
           // tiny local shimmer; it must never push a visible hole into the face.
-          const influence = interaction ? Math.max(0, 1 - distance / 0.78) : 0;
+          const touchRadius = window.matchMedia('(max-width: 767px)').matches ? 1.02 : 0.78;
+          const influence = interaction ? Math.max(0, 1 - distance / touchRadius) : 0;
           const force = influence * influence * 0.145;
           hover[i / 3] += (influence - hover[i / 3]) * 0.16;
           const targetX = targets[i] + (distance > 0.001 ? dx / distance : 0) * force;
@@ -254,7 +279,15 @@ export default function ParticleFaceScene({ light = false }) {
       observer?.disconnect();
       window.removeEventListener('resize', resize);
       host.removeEventListener('pointermove', onPointerMove);
-      host.removeEventListener('pointerleave', onPointerLeave);
+      host.removeEventListener('pointerdown', onPointerDown);
+      host.removeEventListener('mousemove', onPointerMove);
+      host.removeEventListener('pointerup', onPointerRelease);
+      host.removeEventListener('pointercancel', onPointerRelease);
+      host.removeEventListener('pointerleave', onPointerRelease);
+      host.removeEventListener('touchstart', onTouchStart);
+      host.removeEventListener('touchmove', onTouchMove);
+      host.removeEventListener('touchend', onPointerRelease);
+      host.removeEventListener('touchcancel', onPointerRelease);
       geometry?.dispose();
       points?.material?.dispose();
       renderer.dispose();
