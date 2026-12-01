@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
 :root{font-family:system-ui,sans-serif;font-synthesis:none;text-rendering:optimizeLegibility}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:90px}
@@ -365,7 +366,7 @@ main,.site-footer{max-width:1200px}
   --card-border:rgba(0,245,255,.16);--glow-cyan:0 0 24px rgba(0,245,255,.22);
   --glow-purple:0 0 24px rgba(168,85,247,.22);
 }
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
 html{scroll-behavior:smooth;scroll-padding-top:90px}
 body{margin:0;background:var(--bg-primary);color:var(--text-primary);font-family:Inter,system-ui,sans-serif}
 .page,.page:not(.light-theme){--bg:#050816;--panel:rgba(255,255,255,.035);--panel-hover:rgba(0,245,255,.07);--text:#e2e8f0;--muted:#94a3b8;--soft:#718096;--line:rgba(0,245,255,.16);--accent:#00f5ff;--accent-soft:rgba(0,245,255,.08);position:relative;isolation:isolate;min-height:100vh;overflow:clip;background:radial-gradient(ellipse at 50% 0%,rgba(59,130,246,.12),transparent 42%),linear-gradient(180deg,#050816,#070b18 58%,#050816);color:var(--text);font-family:Inter,system-ui,sans-serif}
