@@ -259,7 +259,7 @@ export default function Portfolio() {
         </motion.div>
       </section>
 
-      <div className="ticker" aria-label="Technology toolkit">{[...skills,...skills].map((s,i)=><span key={i}>{s}　✳　</span>)}</div>
+      <div className="ticker" aria-label="Technology toolkit"><div className="ticker-track">{[...skills,...skills].map((s,i)=><span key={i}>{s}<i aria-hidden="true">✳</i></span>)}</div></div>
 
       <Reveal className="intro intro-strip"><span>01 / APPROACH</span><div><h2>Data in.<br/><em>Systems out.</em></h2><p>Analytics, AI and frontend engineering — with a bias toward useful work, clear thinking and thoughtful execution.</p></div></Reveal>
 
