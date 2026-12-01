@@ -12,110 +12,144 @@ export default function ParticleFaceScene() {
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
-    camera.position.set(0, 0, 7.4);
+    const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 100);
+    camera.position.set(0, 0, 7.8);
 
     let renderer;
     try {
-      renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: 'low-power' });
+      renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: 'high-performance' });
     } catch {
       host.dataset.fallback = 'true';
       return undefined;
     }
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.6));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.7));
     renderer.setClearColor(0x000000, 0);
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
     host.appendChild(renderer.domElement);
 
-    const group = new THREE.Group();
-    scene.add(group);
-
+    const portrait = new THREE.Group();
+    scene.add(portrait);
+    const clock = new THREE.Clock();
+    const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
     let geometry;
     let points;
     let frame = 0;
     let disposed = false;
     let ready = false;
-    const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
-    const clock = new THREE.Clock();
 
-    const makeParticles = (image) => {
-      const sampleWidth = 132;
-      const sampleHeight = 166;
-      const scratch = document.createElement('canvas');
-      scratch.width = sampleWidth;
-      scratch.height = sampleHeight;
-      const ctx = scratch.getContext('2d', { willReadFrequently: true });
-      if (!ctx) return;
+    const buildPortrait = (image) => {
+      const width = 180;
+      const height = 216;
+      const canvas = document.createElement('canvas');
+      canvas.width = width;
+      canvas.height = height;
+      const context = canvas.getContext('2d', { willReadFrequently: true });
+      if (!context) return;
 
-      const scale = Math.min(sampleWidth / image.width, sampleHeight / image.height);
+      const scale = Math.min(width / image.width, height / image.height);
       const drawWidth = image.width * scale;
       const drawHeight = image.height * scale;
-      ctx.drawImage(image, (sampleWidth - drawWidth) / 2, (sampleHeight - drawHeight) / 2, drawWidth, drawHeight);
-      const pixels = ctx.getImageData(0, 0, sampleWidth, sampleHeight).data;
+      context.drawImage(image, (width - drawWidth) / 2, (height - drawHeight) / 2, drawWidth, drawHeight);
+      const pixels = context.getImageData(0, 0, width, height).data;
+      const positions = [];
       const targets = [];
       const colors = [];
+      const sizes = [];
 
-      for (let y = 0; y < sampleHeight; y += 2) {
-        for (let x = 0; x < sampleWidth; x += 2) {
-          const index = (y * sampleWidth + x) * 4;
+      for (let y = 0; y < height; y += 2) {
+        for (let x = 0; x < width; x += 2) {
+          const index = (y * width + x) * 4;
           const alpha = pixels[index + 3] / 255;
-          const brightness = (pixels[index] + pixels[index + 1] + pixels[index + 2]) / 3;
-          if (alpha < 0.12 || brightness > 248) continue;
+          const r = pixels[index] / 255;
+          const g = pixels[index + 1] / 255;
+          const b = pixels[index + 2] / 255;
+          const luminance = (r * 0.2126 + g * 0.7152 + b * 0.0722);
+          if (alpha < 0.15 || luminance < 0.075) continue;
 
-          const centeredX = (x / sampleWidth - 0.5) * 3.1;
-          const centeredY = (0.5 - y / sampleHeight) * 3.9;
-          targets.push(centeredX, centeredY, (Math.random() - 0.5) * 0.12);
-          const warmth = Math.max(0, Math.min(1, (brightness - 28) / 190));
-          colors.push(0.64 + warmth * 0.26, 0.62 + warmth * 0.2, 0.56 + warmth * 0.16);
+          const nx = x / width - 0.5;
+          const ny = 0.5 - y / height;
+          const depth = (luminance - 0.28) * 0.95 + (Math.random() - 0.5) * 0.16;
+          const targetX = nx * 3.45;
+          const targetY = ny * 4.15;
+          const targetZ = depth + (Math.random() - 0.5) * 0.1;
+
+          targets.push(targetX, targetY, targetZ);
+          positions.push(
+            targetX * (1.8 + Math.random() * 1.6),
+            targetY * (1.8 + Math.random() * 1.6),
+            targetZ + (Math.random() - 0.5) * 4.8
+          );
+
+          const warm = Math.min(1, Math.max(0, luminance * 1.35));
+          colors.push(0.72 + warm * 0.22, 0.62 + warm * 0.19, 0.48 + warm * 0.18);
+          sizes.push(0.65 + Math.random() * 0.8);
         }
       }
 
       if (!targets.length) return;
-      const count = targets.length / 3;
-      const positions = new Float32Array(targets.length);
-      const targetArray = new Float32Array(targets);
-      const colorArray = new Float32Array(colors);
-      for (let i = 0; i < count; i += 1) {
-        positions[i * 3] = (Math.random() - 0.5) * 8;
-        positions[i * 3 + 1] = (Math.random() - 0.5) * 8;
-        positions[i * 3 + 2] = (Math.random() - 0.5) * 5;
-      }
-
       geometry = new THREE.BufferGeometry();
-      geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-      geometry.setAttribute('aTarget', new THREE.BufferAttribute(targetArray, 3));
-      geometry.setAttribute('color', new THREE.BufferAttribute(colorArray, 3));
-      const material = new THREE.PointsMaterial({
-        size: 0.021,
-        vertexColors: true,
+      geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+      geometry.setAttribute('aTarget', new THREE.Float32BufferAttribute(targets, 3));
+      geometry.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
+      geometry.setAttribute('aSize', new THREE.Float32BufferAttribute(sizes, 1));
+
+      const material = new THREE.ShaderMaterial({
         transparent: true,
-        opacity: 0.88,
         depthWrite: false,
         blending: THREE.AdditiveBlending,
-        sizeAttenuation: true
+        vertexColors: true,
+        uniforms: { uPixelRatio: { value: renderer.getPixelRatio() }, uTime: { value: 0 } },
+        vertexShader: `
+          attribute vec3 aTarget;
+          attribute float aSize;
+          uniform float uPixelRatio;
+          uniform float uTime;
+          varying vec3 vColor;
+          varying float vAlpha;
+          void main() {
+            vColor = color;
+            vec3 p = position;
+            vec4 mv = modelViewMatrix * vec4(p, 1.0);
+            gl_Position = projectionMatrix * mv;
+            gl_PointSize = clamp(aSize * uPixelRatio * (2.0 + 13.0 / -mv.z), 1.0, 5.0 * uPixelRatio);
+            vAlpha = smoothstep(1.0, 7.5, -mv.z) * 0.92;
+          }`,
+        fragmentShader: `
+          varying vec3 vColor;
+          varying float vAlpha;
+          void main() {
+            float d = length(gl_PointCoord - 0.5);
+            float glow = 1.0 - smoothstep(0.12, 0.5, d);
+            float core = 1.0 - smoothstep(0.0, 0.16, d);
+            if (glow < 0.02) discard;
+            gl_FragColor = vec4(vColor * (0.7 + core * 0.9), glow * vAlpha * 0.8);
+          }`
       });
       points = new THREE.Points(geometry, material);
-      group.add(points);
+      portrait.add(points);
       ready = true;
     };
 
     const image = new Image();
     image.onload = () => {
       if (!disposed) {
-        makeParticles(image);
-        if (reducedMotion && ready) renderer.render(scene, camera);
+        buildPortrait(image);
+        if (reducedMotion && ready) {
+          geometry.attributes.position.array.set(geometry.attributes.aTarget.array);
+          geometry.attributes.position.needsUpdate = true;
+          renderer.render(scene, camera);
+        }
       }
     };
-    image.onerror = () => {
-      host.dataset.fallback = 'true';
-    };
+    image.onerror = () => { host.dataset.fallback = 'true'; };
     image.src = PORTRAIT_SRC;
 
     const resize = () => {
-      const width = Math.max(1, host.clientWidth);
-      const height = Math.max(1, host.clientHeight);
-      renderer.setSize(width, height, false);
-      camera.aspect = width / height;
-      camera.position.z = width < 520 ? 8.1 : 7.4;
+      const w = Math.max(1, host.clientWidth);
+      const h = Math.max(1, host.clientHeight);
+      renderer.setSize(w, h, false);
+      camera.aspect = w / h;
+      camera.position.z = w < 620 ? 8.8 : 7.8;
       camera.updateProjectionMatrix();
     };
     const observer = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(resize) : null;
@@ -125,14 +159,12 @@ export default function ParticleFaceScene() {
 
     const onPointerMove = (event) => {
       const rect = host.getBoundingClientRect();
-      pointer.tx = ((event.clientX - rect.left) / rect.width - 0.5) * 0.28;
-      pointer.ty = ((event.clientY - rect.top) / rect.height - 0.5) * 0.2;
+      pointer.tx = ((event.clientX - rect.left) / rect.width - 0.5) * 0.18;
+      pointer.ty = ((event.clientY - rect.top) / rect.height - 0.5) * 0.12;
     };
+    const onPointerLeave = () => { pointer.tx = 0; pointer.ty = 0; };
     host.addEventListener('pointermove', onPointerMove, { passive: true });
-    host.addEventListener('pointerleave', () => {
-      pointer.tx = 0;
-      pointer.ty = 0;
-    });
+    host.addEventListener('pointerleave', onPointerLeave, { passive: true });
 
     const render = () => {
       if (disposed) return;
@@ -140,23 +172,23 @@ export default function ParticleFaceScene() {
       if (ready && geometry) {
         const positions = geometry.attributes.position.array;
         const targets = geometry.attributes.aTarget.array;
-        const ease = reducedMotion ? 1 : 0.027;
+        const ease = reducedMotion ? 1 : 0.022;
         for (let i = 0; i < positions.length; i += 3) {
-          const drift = reducedMotion ? 0 : Math.sin(elapsed * 0.42 + i * 0.013) * 0.012;
+          const wave = reducedMotion ? 0 : Math.sin(elapsed * 0.45 + i * 0.017) * 0.012;
           positions[i] += (targets[i] - positions[i]) * ease;
-          positions[i + 1] += (targets[i + 1] + drift - positions[i + 1]) * ease;
+          positions[i + 1] += (targets[i + 1] + wave - positions[i + 1]) * ease;
           positions[i + 2] += (targets[i + 2] - positions[i + 2]) * ease;
         }
         geometry.attributes.position.needsUpdate = true;
-        pointer.x += (pointer.tx - pointer.x) * 0.035;
-        pointer.y += (pointer.ty - pointer.y) * 0.035;
-        group.rotation.y = pointer.x + (reducedMotion ? 0 : Math.sin(elapsed * 0.22) * 0.025);
-        group.rotation.x = pointer.y;
+        points.material.uniforms.uTime.value = elapsed;
+        pointer.x += (pointer.tx - pointer.x) * 0.025;
+        pointer.y += (pointer.ty - pointer.y) * 0.025;
+        portrait.rotation.y = pointer.x + (reducedMotion ? 0 : Math.sin(elapsed * 0.2) * 0.018);
+        portrait.rotation.x = pointer.y;
       }
       renderer.render(scene, camera);
       if (!reducedMotion) frame = requestAnimationFrame(render);
     };
-
     render();
 
     return () => {
@@ -165,6 +197,7 @@ export default function ParticleFaceScene() {
       observer?.disconnect();
       window.removeEventListener('resize', resize);
       host.removeEventListener('pointermove', onPointerMove);
+      host.removeEventListener('pointerleave', onPointerLeave);
       geometry?.dispose();
       points?.material?.dispose();
       renderer.dispose();
@@ -172,9 +205,9 @@ export default function ParticleFaceScene() {
     };
   }, []);
 
-  return <div className="particle-face-scene" ref={hostRef} aria-label="A portrait of Pranav forming from thousands of particles" role="img">
+  return <div className="particle-face-scene" ref={hostRef} aria-label="A three-dimensional portrait of Pranav forming from warm particles" role="img">
     <div className="scene-fallback" aria-hidden="true" />
-    <span className="scene-coordinate scene-coordinate-top">FIG. 01 <i>— IDENTITY STUDY</i></span>
-    <span className="scene-coordinate scene-coordinate-bottom">PARTICLE FIELD / LIVE RENDER</span>
+    <span className="scene-coordinate scene-coordinate-top">ISO 400 <i>— LIVE POINT CLOUD</i></span>
+    <span className="scene-coordinate scene-coordinate-bottom">F / 1.2&nbsp;&nbsp; · &nbsp;&nbsp;50MM / IDENTITY STUDY</span>
   </div>;
 }
