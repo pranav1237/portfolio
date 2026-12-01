@@ -1,6 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion, useScroll, useSpring } from 'framer-motion';
 import './styles.css';
+import ParticleBackground from './components/ParticleBackground.jsx';
+import CustomCursor from './components/CustomCursor.jsx';
 
 const portrait = '/ezmaker_cabc36d0da9eb2aa3bc5eabb1113cfd1.png';
 const skills = ['Python','SQL','Java','C++','JavaScript','React','Node.js','Pandas','NumPy','Scikit-learn','Machine Learning','Agentic AI','LangChain','LangGraph','CrewAI','Power BI','Tableau','Excel','Git'];
@@ -48,8 +50,15 @@ const formatUpdated = value => new Date(value).toLocaleDateString('en-US', { mon
 
 function Header({ light, setLight }) {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 50);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
   const links = ['Experience','Projects','GitHub','Stack','About','Certificates','Contact'];
-  return <header className="header">
+  return <header className={scrolled ? "header scrolled" : "header"}>
     <a className="brand" href="#top" aria-label="Pranav Mahajan home">
       <b>PM</b><span>PRANAV MAHAJAN<small>AI/ML × DATA × SOFTWARE</small></span>
     </a>
@@ -177,7 +186,7 @@ export default function Portfolio() {
   const scale = shouldReduceMotion ? scrollYProgress : springScale;
   const [filter, setFilter] = useState('ALL');
   const [projectIndex, setProjectIndex] = useState(0);
-  const [light, setLight] = useState(true);
+  const [light, setLight] = useState(false);
   const [liveProjects, setLiveProjects] = useState([]);
   const [githubProfile, setGithubProfile] = useState(null);
   const [projectsLoading, setProjectsLoading] = useState(true);
@@ -212,6 +221,8 @@ export default function Portfolio() {
   }, [visibleProjects.length, shouldReduceMotion]);
 
   return <div className={light ? 'page light-theme' : 'page'} id="top">
+    <ParticleBackground />
+    <CustomCursor />
     <motion.div className="progress" style={{ scaleX: scale }} />
     <Header light={light} setLight={setLight} />
     <main>
