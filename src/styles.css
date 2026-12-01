@@ -282,7 +282,7 @@ body::before{display:none!important}
 .portfolio-shell .github-showcase{display:grid;grid-template-columns:1fr;gap:18px}
 .portfolio-shell .github-profile-card,.portfolio-shell .github-metric,.portfolio-shell .certificate,.portfolio-shell .about>div,.portfolio-shell .linkedin-card{border:1px solid rgba(220,211,195,.13);border-radius:3px;background:rgba(255,255,255,.025);backdrop-filter:none}
 .portfolio-shell .github-profile-card{display:flex;justify-content:space-between;align-items:center;padding:28px}
-.portfolio-shell .github-metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.portfolio-shell .github-metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 .portfolio-shell .github-metric{padding:20px}
 .portfolio-shell .github-metric b,.portfolio-shell .github-profile-copy h3{color:#eeeae1}
 .portfolio-shell .github-metric span,.portfolio-shell .github-profile-copy p,.portfolio-shell .github-profile-copy small{color:#aaa69c}
@@ -852,4 +852,28 @@ body::before{display:none!important}
   min-height:0 !important;
   height:auto !important;
   padding-block:5rem !important;
+}
+
+
+/* Small layout corrections: stat grid, project index spacing and footer container */
+.portfolio-shell .carousel-index b { margin-bottom: 6px; }
+.portfolio-shell .site-footer {
+  max-width: none;
+  width: 100%;
+  margin: 0;
+  padding: 28px 0 34px;
+  display: block;
+}
+.portfolio-shell .site-footer .footer-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding-inline: 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+}
+@media (max-width: 720px) {
+  .portfolio-shell .site-footer .footer-inner { flex-wrap: wrap; }
+  .portfolio-shell .site-footer .footer-inner > span { order: 3; width: 100%; }
 }
