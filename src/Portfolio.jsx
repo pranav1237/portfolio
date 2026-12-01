@@ -50,8 +50,15 @@ const formatUpdated = value => new Date(value).toLocaleDateString('en-US', { mon
 
 function Header({ light, setLight }) {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 50);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
   const links = ['Experience','Projects','GitHub','Stack','About','Certificates','Contact'];
-  return <header className="header">
+  return <header className={scrolled ? "header scrolled" : "header"}>
     <a className="brand" href="#top" aria-label="Pranav Mahajan home">
       <b>PM</b><span>PRANAV MAHAJAN<small>AI/ML × DATA × SOFTWARE</small></span>
     </a>
