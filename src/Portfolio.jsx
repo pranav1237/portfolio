@@ -232,7 +232,7 @@ export default function Portfolio() {
           <div className="meta">GREATER DELHI AREA · INDIA　 /　 PYTHON · SQL · AGENTIC AI</div>
           <div className="hero-proof" aria-label="Areas of focus"><span><b>01</b> INTELLIGENT SYSTEMS</span><span><b>02</b> DATA & INSIGHTS</span><span><b>03</b> PRODUCT ENGINEERING</span></div>
         </motion.div>
-        <motion.div className="portrait" initial={shouldReduceMotion ? false : { opacity: 0, scale: .94, rotateY: -9, y: 24 }} animate={{ opacity: 1, scale: 1, rotateY: 0, y: 0 }} transition={{ duration: shouldReduceMotion ? 0 : 1.2, delay: shouldReduceMotion ? 0 : .15, ease: [0.2, 0.75, 0.25, 1] }}>
+        <motion.div className="portrait" initial={shouldReduceMotion ? false : { opacity: 0, scale: .94, rotateY: -9, y: 24 }} animate={{ opacity: 1, scale: 1, rotateY: 0, y: 0 }} whileHover={shouldReduceMotion ? undefined : { rotateY: 5, rotateX: -2, scale: 1.018, transition: { duration: .45 } }} transition={{ duration: shouldReduceMotion ? 0 : 1.2, delay: shouldReduceMotion ? 0 : .15, ease: [0.2, 0.75, 0.25, 1] }}>
           <img src={portrait} alt="Portrait of Pranav Mahajan" fetchPriority="high"/>
           <span>PORTRAIT / 001</span><small>COMPUTER SCIENCE & ENGINEERING</small>
         </motion.div>
