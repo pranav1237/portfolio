@@ -673,3 +673,177 @@ body::before{display:none!important}
   border-color:rgba(31,28,24,.48) !important;
   background:rgba(255,255,255,.62) !important;
 }
+
+
+/* Cross-section layout QA fixes */
+.portfolio-shell .ticker {
+  width:100%;
+  max-width:100%;
+  overflow:hidden;
+  box-sizing:border-box;
+  white-space:nowrap;
+}
+.portfolio-shell .ticker-track {
+  display:flex;
+  flex-wrap:nowrap;
+  align-items:center;
+  gap:0;
+  width:max-content;
+  white-space:nowrap;
+  will-change:transform;
+  animation:portfolio-ticker-scroll 42s linear infinite;
+}
+.portfolio-shell .ticker-track span {
+  display:inline-flex;
+  flex:0 0 auto;
+  align-items:center;
+  gap:14px;
+  white-space:nowrap;
+}
+.portfolio-shell .ticker-track i {font-style:normal}
+@keyframes portfolio-ticker-scroll {
+  from {transform:translateX(0)}
+  to {transform:translateX(-50%)}
+}
+.portfolio-shell .intro-strip {
+  min-height:0;
+  padding-block:5rem;
+}
+.portfolio-shell .intro-strip>div {
+  align-items:baseline;
+  gap:clamp(24px,5vw,72px);
+}
+.portfolio-shell .intro-strip h2 {flex:0 0 auto}
+.portfolio-shell .intro-strip p {margin:0;align-self:baseline}
+.portfolio-shell .tags {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+}
+.portfolio-shell .tags span {display:inline-flex;flex:0 0 auto}
+.portfolio-shell .github-metric {
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  min-width:0;
+}
+.portfolio-shell .github-metric b {display:block;line-height:1.1}
+.portfolio-shell .carousel-index {
+  position:absolute;
+  z-index:5;
+  top:22px;
+  left:24px;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:6px;
+}
+.portfolio-shell .slide-caption {
+  position:absolute;
+  z-index:4;
+  top:22px;
+  left:190px;
+  right:24px;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:6px;
+  white-space:normal;
+}
+.portfolio-shell .slide-spec-card {
+  position:absolute;
+  inset:25% 14% 22%;
+  z-index:2;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:12px;
+  max-width:430px;
+  margin:auto;
+  padding:clamp(18px,3vw,30px);
+  border:1px solid rgba(220,211,195,.24);
+  background:rgba(8,9,9,.62);
+  backdrop-filter:blur(8px);
+  color:#e8e3d8;
+}
+.portfolio-shell .slide-spec-card>span,
+.portfolio-shell .slide-spec-card>small {
+  color:#b9a17d;
+  font:8px var(--mono);
+  letter-spacing:.13em;
+  text-transform:uppercase;
+}
+.portfolio-shell .slide-spec-card strong {font-size:clamp(18px,2.4vw,28px);line-height:1.12}
+.portfolio-shell .slide-spec-card p {margin:0;color:#c1bbae;font-size:12px;line-height:1.65}
+.portfolio-shell .site-footer {
+  width:min(1200px,calc(100% - 12.4vw));
+  max-width:1200px;
+  box-sizing:border-box;
+  padding-inline:0;
+}
+@media(max-width:720px) {
+  .portfolio-shell .intro-strip {padding-block:3.5rem}
+  .portfolio-shell .intro-strip>div {align-items:flex-start;flex-direction:column;gap:16px}
+  .portfolio-shell .slide-caption {left:24px;top:76px;gap:6px}
+  .portfolio-shell .slide-spec-card {inset:28% 8% 20%}
+  .portfolio-shell .site-footer {width:calc(100% - 8vw)}
+}
+@media(prefers-reduced-motion:reduce) {
+  .portfolio-shell .ticker-track {animation:none}
+}
+
+/* Light-mode control and card contrast: warm paper, dark ink. */
+.portfolio-shell.light-theme .github-profile-button,
+.portfolio-shell.light-theme .linkedin-action {
+  color:#1F1C18 !important;
+  border:1px solid rgba(31,28,24,.25) !important;
+  background:transparent !important;
+  text-shadow:none;
+}
+.portfolio-shell.light-theme .github-profile-button:hover,
+.portfolio-shell.light-theme .linkedin-action:hover {
+  color:#1F1C18 !important;
+  background:#EAE8E1 !important;
+  border-color:rgba(31,28,24,.38) !important;
+}
+.portfolio-shell.light-theme .contact-links a {
+  color:#1F1C18 !important;
+  border:1px solid rgba(31,28,24,.2) !important;
+  background:rgba(244,243,239,.78) !important;
+}
+.portfolio-shell.light-theme .contact-links a span,
+.portfolio-shell.light-theme .contact-links a i {
+  color:#1F1C18 !important;
+}
+.portfolio-shell.light-theme .contact-links a:hover {
+  color:#1F1C18 !important;
+  background:#E2DFD7 !important;
+  border-color:rgba(31,28,24,.32) !important;
+}
+.portfolio-shell.light-theme .ticker {
+  background:rgba(31,28,24,.04) !important;
+  color:#1F1C18 !important;
+  border-top:1px solid rgba(31,28,24,.15) !important;
+  border-bottom:1px solid rgba(31,28,24,.15) !important;
+}
+.portfolio-shell.light-theme .ticker-track,
+.portfolio-shell.light-theme .ticker-track span {
+  color:#1F1C18 !important;
+}
+.portfolio-shell.light-theme .ticker-track i {color:#8C7A5B}
+.portfolio-shell.light-theme .carousel-index,
+.portfolio-shell.light-theme .slide-caption {color:#1F1C18}
+.portfolio-shell.light-theme .slide-spec-card {
+  background:rgba(244,243,239,.9);
+  border-color:rgba(31,28,24,.2);
+  color:#1F1C18;
+  box-shadow:0 12px 36px rgba(31,28,24,.08);
+}
+.portfolio-shell.light-theme .slide-spec-card>span,
+.portfolio-shell.light-theme .slide-spec-card>small {color:#8C6841}
+.portfolio-shell.light-theme .slide-spec-card p {color:#55534d}
+.portfolio-shell.light-theme .intro-strip {border-color:rgba(31,28,24,.14)}
+.portfolio-shell.light-theme .intro-strip p {color:#55534d}
+.portfolio-shell.light-theme .site-footer {
+  border-top-color:rgba(31,28,24,.15);
+}
