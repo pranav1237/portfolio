@@ -378,3 +378,51 @@ body::before{display:none!important}
 .portfolio-shell.light-theme .site-footer{color:#70736a;border-color:rgba(37,40,33,.14)}
 .portfolio-shell.light-theme .progress{background:#88704b}
 @media(max-width:800px){.portfolio-shell.light-theme .header nav{background:rgba(244,241,233,.98);border-bottom-color:rgba(37,40,33,.14)}}
+
+
+/* Refined light theme: graphite, porcelain and the same restrained champagne accent as dark mode. */
+.portfolio-shell.light-theme{
+  background:
+    radial-gradient(ellipse at 76% 4%,rgba(174,158,127,.16),transparent 34rem),
+    radial-gradient(ellipse at 8% 38%,rgba(166,177,170,.15),transparent 38rem),
+    linear-gradient(180deg,#e9ebe7 0%,#e4e7e2 48%,#eceee9 100%);
+  color:#20241f;
+}
+.portfolio-shell.light-theme .header{background:rgba(233,235,231,.84);border-bottom-color:rgba(32,36,31,.10)}
+.portfolio-shell.light-theme .header.scrolled{background:rgba(233,235,231,.96);border-bottom-color:rgba(32,36,31,.15)}
+.portfolio-shell.light-theme .brand,.portfolio-shell.light-theme .header nav a,.portfolio-shell.light-theme .theme,.portfolio-shell.light-theme .menu{color:#30362f}
+.portfolio-shell.light-theme .brand small{color:#747b72}
+.portfolio-shell.light-theme .hero h1,.portfolio-shell.light-theme .section h2,.portfolio-shell.light-theme .contact h2{color:#20241f}
+.portfolio-shell.light-theme .hero-copy>p,.portfolio-shell.light-theme .section>header p,.portfolio-shell.light-theme .contact p,.portfolio-shell.light-theme .role p,.portfolio-shell.light-theme .certificate p,.portfolio-shell.light-theme .about p{color:#5e665e}
+.portfolio-shell.light-theme .hero h1 em,.portfolio-shell.light-theme .section h2 em,.portfolio-shell.light-theme .contact h2 em{color:#8c7652}
+.portfolio-shell.light-theme .eyebrow{color:#65583f;background:rgba(255,255,255,.44);border-color:rgba(54,61,53,.17)}
+.portfolio-shell.light-theme .kicker,.portfolio-shell.light-theme .section>header>span,.portfolio-shell.light-theme .intro>span,.portfolio-shell.light-theme .contact>div>span{color:#826c49}
+.portfolio-shell.light-theme .meta,.portfolio-shell.light-theme .hero-proof,.portfolio-shell.light-theme .hero-proof b{color:#667067}
+.portfolio-shell.light-theme .primary{background:#252b25;border-color:#252b25;color:#f0f1eb}
+.portfolio-shell.light-theme .secondary{border-color:rgba(37,43,37,.28);color:#252b25}
+.portfolio-shell.light-theme .ticker{background:rgba(255,255,255,.34);border-color:rgba(37,43,37,.13);color:#626b62}
+.portfolio-shell.light-theme .intro-strip,.portfolio-shell.light-theme .section,.portfolio-shell.light-theme .contact-section{border-color:rgba(37,43,37,.14)}
+.portfolio-shell.light-theme .intro-strip p{color:#5e665e}
+.portfolio-shell.light-theme .role{border-bottom-color:rgba(37,43,37,.14)}
+.portfolio-shell.light-theme .role h3,.portfolio-shell.light-theme .certificate h3,.portfolio-shell.light-theme .about h3{color:#252b25}
+.portfolio-shell.light-theme .role>small,.portfolio-shell.light-theme .role-status.current,.portfolio-shell.light-theme .certificate>span,.portfolio-shell.light-theme .certificate a{color:#826c49}
+.portfolio-shell.light-theme .tags span,.portfolio-shell.light-theme .skills span{background:rgba(255,255,255,.42);border-color:rgba(37,43,37,.13);color:#4e584e}
+.portfolio-shell.light-theme .filters button,.portfolio-shell.light-theme .sync-button{background:rgba(255,255,255,.34);border-color:rgba(37,43,37,.18);color:#515b51}
+.portfolio-shell.light-theme .filters button.active,.portfolio-shell.light-theme .filters button:hover{background:#252b25;color:#f0f1eb;border-color:#252b25}
+.portfolio-shell.light-theme .project-count,.portfolio-shell.light-theme .sync-note{color:#70796f}
+.portfolio-shell.light-theme .work-carousel{background:rgba(255,255,255,.34);border-color:rgba(37,43,37,.15)}
+.portfolio-shell.light-theme .work-carousel-visual{background:radial-gradient(ellipse at 55% 45%,rgba(156,137,103,.18),transparent 42%),linear-gradient(145deg,#d9ded8,#cdd4ce)}
+.portfolio-shell.light-theme .work-carousel-info{background:rgba(241,243,237,.90)}
+.portfolio-shell.light-theme .work-carousel-copy h3{color:#252b25}
+.portfolio-shell.light-theme .work-carousel-copy p,.portfolio-shell.light-theme .slide-caption,.portfolio-shell.light-theme .carousel-index{color:#5e665e}
+.portfolio-shell.light-theme .slide-center-mark{border-color:rgba(37,43,37,.34);color:#343c34}
+.portfolio-shell.light-theme .slide-center-mark span{color:#5e665e}
+.portfolio-shell.light-theme .carousel-controls button{border-color:rgba(37,43,37,.22);color:#252b25;background:rgba(255,255,255,.42)}
+.portfolio-shell.light-theme .github-profile-card,.portfolio-shell.light-theme .github-metric,.portfolio-shell.light-theme .certificate,.portfolio-shell.light-theme .about>div,.portfolio-shell.light-theme .linkedin-card{background:rgba(246,248,243,.66);border-color:rgba(37,43,37,.13)}
+.portfolio-shell.light-theme .github-metric b,.portfolio-shell.light-theme .github-profile-copy h3{color:#252b25}
+.portfolio-shell.light-theme .github-metric span,.portfolio-shell.light-theme .github-profile-copy p,.portfolio-shell.light-theme .github-profile-copy small{color:#5e665e}
+.portfolio-shell.light-theme .github-shortcuts a,.portfolio-shell.light-theme .linkedin-action,.portfolio-shell.light-theme .github-profile-button{border-color:rgba(37,43,37,.2);background:rgba(255,255,255,.4);color:#293229}
+.portfolio-shell.light-theme .contact-links a{background:rgba(246,248,243,.58);border-color:rgba(37,43,37,.15);color:#293229}
+.portfolio-shell.light-theme .site-footer{color:#70796f;border-color:rgba(37,43,37,.14)}
+.portfolio-shell.light-theme .progress{background:#8c7652}
+@media(max-width:800px){.portfolio-shell.light-theme .header nav{background:rgba(233,235,231,.98);border-bottom-color:rgba(37,43,37,.14)}}
