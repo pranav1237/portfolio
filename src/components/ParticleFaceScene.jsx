@@ -81,7 +81,8 @@ export default function ParticleFaceScene() {
           );
 
           const warm = Math.min(1, Math.max(0, luminance * 1.35));
-          const detail = 0.24 + warm * 0.76;\n          colors.push(detail * (0.82 + warm * 0.18), detail * (0.72 + warm * 0.16), detail * (0.55 + warm * 0.12));
+          const detail = 0.24 + warm * 0.76;
+          colors.push(detail * (0.82 + warm * 0.18), detail * (0.72 + warm * 0.16), detail * (0.55 + warm * 0.12));
           sizes.push(0.65 + Math.random() * 0.8);
         }
       }
