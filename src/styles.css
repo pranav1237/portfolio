@@ -776,7 +776,7 @@ body::before{display:none!important}
 .portfolio-shell .slide-spec-card strong {font-size:clamp(18px,2.4vw,28px);line-height:1.12}
 .portfolio-shell .slide-spec-card p {margin:0;color:#c1bbae;font-size:12px;line-height:1.65}
 .portfolio-shell .site-footer {
-  width:min(1200px,calc(100% - 12.4vw));
+  width:min(1200px,calc(100% - 40px));
   max-width:1200px;
   box-sizing:border-box;
   padding-inline:0;
@@ -786,7 +786,7 @@ body::before{display:none!important}
   .portfolio-shell .intro-strip>div {align-items:flex-start;flex-direction:column;gap:16px}
   .portfolio-shell .slide-caption {left:24px;top:76px;gap:6px}
   .portfolio-shell .slide-spec-card {inset:28% 8% 20%}
-  .portfolio-shell .site-footer {width:calc(100% - 8vw)}
+  .portfolio-shell .site-footer {width:calc(100% - 40px)}
 }
 @media(prefers-reduced-motion:reduce) {
   .portfolio-shell .ticker-track {animation:none}
@@ -846,4 +846,10 @@ body::before{display:none!important}
 .portfolio-shell.light-theme .intro-strip p {color:#55534d}
 .portfolio-shell.light-theme .site-footer {
   border-top-color:rgba(31,28,24,.15);
+}
+
+.portfolio-shell .intro.intro-strip {
+  min-height:0 !important;
+  height:auto !important;
+  padding-block:5rem !important;
 }
