@@ -117,7 +117,7 @@ function useSafeReveal() {
 
 function Reveal({ children, className = '', id }) {
   const { ref, visible, reduceMotion } = useSafeReveal();
-  return <motion.section ref={ref} id={id} className={className} initial={reduceMotion ? false : { opacity: 0, y: 26 }} animate={visible ? { opacity: 1, y: 0 } : { opacity: 0, y: 26 }} transition={{ duration: reduceMotion ? 0 : 0.65, ease: [0.22, 1, 0.36, 1] }}>{children}</motion.section>;
+  return <motion.section ref={ref} id={id} className={className} initial={reduceMotion ? false : { opacity: 0, y: 48, rotateX: 2.5, clipPath: 'inset(0 0 12% 0)' }} animate={visible ? { opacity: 1, y: 0, rotateX: 0, clipPath: 'inset(0 0 0% 0)' } : { opacity: 0, y: 48, rotateX: 2.5, clipPath: 'inset(0 0 12% 0)' }} transition={{ duration: reduceMotion ? 0 : 0.9, ease: [0.2, 0.75, 0.25, 1] }} style={{ transformPerspective: 1100 }}>{children}</motion.section>;
 }
 
 function RevealItem({ children, className = '', delay = 0 }) {
@@ -236,7 +236,7 @@ export default function Portfolio() {
           <div className="meta">GREATER DELHI AREA · INDIA　 /　 PYTHON · SQL · AGENTIC AI</div>
           <div className="hero-proof" aria-label="Areas of focus"><span><b>01</b> INTELLIGENT SYSTEMS</span><span><b>02</b> DATA & INSIGHTS</span><span><b>03</b> PRODUCT ENGINEERING</span></div>
         </motion.div>
-        <motion.div className="portrait" initial={shouldReduceMotion ? false : { opacity: 0, scale: .97 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: shouldReduceMotion ? 0 : 1, delay: shouldReduceMotion ? 0 : .15 }}>
+        <motion.div className="portrait" initial={shouldReduceMotion ? false : { opacity: 0, scale: .94, rotateY: -9, y: 24 }} animate={{ opacity: 1, scale: 1, rotateY: 0, y: 0 }} transition={{ duration: shouldReduceMotion ? 0 : 1.2, delay: shouldReduceMotion ? 0 : .15, ease: [0.2, 0.75, 0.25, 1] }}>
           <img src={portrait} alt="Portrait of Pranav Mahajan" fetchPriority="high"/>
           <div className="portrait-orbit" aria-hidden="true"><span>AI / ML</span><span>DATA</span><span>BUILD • LEARN • SHIP</span></div>
           <span>PORTRAIT / 001</span><small>COMPUTER SCIENCE & ENGINEERING</small>
