@@ -1,6 +1,7 @@
 export default async function handler(req, res) {
   if (req.method !== 'GET') return res.status(405).json({ error: 'Method not allowed' });
-  res.setHeader('Cache-Control', 's-maxage=300, stale-while-revalidate=600');
+  const forceRefresh = req.query?.refresh === 'true';
+  res.setHeader('Cache-Control', forceRefresh ? 'no-store' : 's-maxage=3600, stale-while-revalidate=600');
   try {
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 8000);
@@ -8,6 +9,7 @@ export default async function handler(req, res) {
     let profileResponse;
     try {
       const headers = { Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' };
+      if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
       [response, profileResponse] = await Promise.all([
         fetch('https://api.github.com/users/pranav1237/repos?per_page=100&sort=updated&type=owner', {
           signal: controller.signal,
@@ -34,9 +36,23 @@ export default async function handler(req, res) {
       followers: profileData.followers,
       following: profileData.following
     } : null;
+    const inferCategory = (topics = [], language = '', name = '') => {
+      const tags = topics.map(topic => topic.toLowerCase());
+      const text = `${tags.join(' ')} ${name}`.toLowerCase();
+      if (tags.some(tag => ['recommender', 'recommendation', 'recommendation-system'].includes(tag)) || /recommend/.test(text)) return 'RECOMMENDER';
+      if (tags.some(tag => ['agentic-ai', 'llm', 'langchain', 'langgraph', 'ai'].includes(tag)) || /agent|llm|artificial.?intelligence/.test(text)) return 'AI';
+      if (tags.some(tag => ['machine-learning', 'ml', 'deep-learning', 'opencv'].includes(tag)) || /machine.?learning|deep.?learning|cnn|classification|fraud/.test(text)) return 'ML';
+      if (['TypeScript', 'JavaScript', 'HTML', 'CSS'].includes(language)) return 'FULL STACK';
+      return 'AI';
+    };
     const items = repositories
-      .filter(repo => !repo.fork && !repo.archived)
-      .sort((a, b) => new Date(b.updated_at) - new Date(a.updated_at))
+      .filter(repo => !repo.fork && !repo.archived && repo.size > 0)
+      .sort((a, b) => {
+        const aFeatured = (a.topics || []).some(topic => ['featured', 'portfolio'].includes(topic.toLowerCase())) ? 1 : 0;
+        const bFeatured = (b.topics || []).some(topic => ['featured', 'portfolio'].includes(topic.toLowerCase())) ? 1 : 0;
+        if (aFeatured !== bFeatured) return bFeatured - aFeatured;
+        return new Date(b.pushed_at || b.updated_at) - new Date(a.pushed_at || a.updated_at);
+      })
       .map(repo => ({
         id: repo.id,
         name: repo.name,
@@ -45,9 +61,10 @@ export default async function handler(req, res) {
         url: repo.html_url,
         language: repo.language || 'SOFTWARE',
         topics: repo.topics || [],
+        category: inferCategory(repo.topics || [], repo.language || '', repo.name),
         stars: repo.stargazers_count,
         forks: repo.forks_count,
-        updatedAt: repo.updated_at,
+        updatedAt: repo.pushed_at || repo.updated_at,
         homepage: repo.homepage || null
       }));
     return res.status(200).json({ items, profile, updatedAt: new Date().toISOString(), source: 'github' });
