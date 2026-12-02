@@ -1043,3 +1043,69 @@ body {
     box-sizing: border-box;
   }
 }
+
+
+/* Keep the project label in normal flow and isolate every animated text layer. */
+.portfolio-shell .carousel-index {
+  position: relative;
+  inset: auto;
+  z-index: 5;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.75rem;
+  width: max-content;
+  max-width: calc(100% - 48px);
+  margin: 22px 24px 0;
+  white-space: nowrap;
+}
+.portfolio-shell .carousel-index > span:first-child {
+  flex: 0 0 auto;
+}
+.portfolio-shell .carousel-counter-slot {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  overflow: hidden;
+  height: 1.15em;
+  line-height: 1.15;
+  flex: 0 0 auto;
+}
+.portfolio-shell .carousel-counter-slot > div {
+  display: inline-flex;
+  overflow: hidden;
+}
+.portfolio-shell .carousel-counter-slot b {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.25em;
+  margin: 0;
+  white-space: nowrap;
+}
+.portfolio-shell .carousel-counter-slot i {
+  font-style: normal;
+}
+.portfolio-shell .slide-caption-slot {
+  position: absolute;
+  z-index: 4;
+  top: 70px;
+  left: 24px;
+  right: 24px;
+  display: inline-flex;
+  overflow: hidden;
+  align-items: flex-start;
+}
+.portfolio-shell .slide-caption {
+  position: relative;
+  inset: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  white-space: normal;
+}
+.portfolio-shell .carousel-index b { margin-bottom: 0; }
+@media (max-width: 720px) {
+  .portfolio-shell .carousel-index { margin: 22px 24px 0; }
+  .portfolio-shell .slide-caption-slot { top: 76px; left: 24px; right: 24px; }
+}
