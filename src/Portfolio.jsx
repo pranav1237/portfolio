@@ -50,15 +50,6 @@ const projects = [
 ];
 const filters = ['ALL','AI','ML','FULL STACK','RECOMMENDER'];
 const categoryFor = repo => { if (filters.includes(repo.category)) return repo.category; const words = [repo.language, ...(repo.topics || []), repo.name].join(' ').toLowerCase(); if (/recommend/.test(words)) return 'RECOMMENDER'; if (/agent|llm|langchain|langgraph|artificial.?intelligence|\\bai\\b/.test(words)) return 'AI'; if (/machine|learning|model|cnn|classification|fraud|data science|opencv/.test(words)) return 'ML'; if (/react|javascript|typescript|html|css|web|marketplace|full.?stack/.test(words)) return 'FULL STACK'; return 'AI'; };
-const inferCategory = (topics = [], language = '', name = '') => {
-  const tags = topics.map(topic => topic.toLowerCase());
-  const text = `${tags.join(' ')} ${name}`.toLowerCase();
-  if (tags.some(tag => ['recommender', 'recommendation', 'recommendation-system'].includes(tag)) || /recommend/.test(text)) return 'RECOMMENDER';
-  if (tags.some(tag => ['agentic-ai', 'llm', 'langchain', 'langgraph', 'ai'].includes(tag)) || /agent|llm|artificial.?intelligence/.test(text)) return 'AI';
-  if (tags.some(tag => ['machine-learning', 'ml', 'deep-learning', 'opencv'].includes(tag)) || /machine.?learning|deep.?learning|cnn|classification|fraud/.test(text)) return 'ML';
-  if (['TypeScript', 'JavaScript', 'HTML', 'CSS'].includes(language)) return 'FULL STACK';
-  return 'AI';
-};
 const formatUpdated = value => new Date(value).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
 
 function Header({ light, setLight }) {
@@ -217,51 +208,15 @@ export default function Portfolio() {
   const [projectsLoading, setProjectsLoading] = useState(true);
   const [projectsError, setProjectsError] = useState(false);
   const [projectsUpdatedAt, setProjectsUpdatedAt] = useState(null);
-  const syncProjects = async () => {
+  const syncProjects = async (forceRefresh = false) => {
     setProjectsLoading(true);
     try {
-      const headers = { Accept: 'application/vnd.github+json' };
-      const [reposResponse, profileResponse] = await Promise.all([
-        fetch('https://api.github.com/users/pranav1237/repos?per_page=100&sort=updated&type=owner', { headers }),
-        fetch('https://api.github.com/users/pranav1237', { headers })
-      ]);
-      if (!reposResponse.ok) throw new Error('GitHub sync unavailable');
-      const repositories = await reposResponse.json();
-      const profileData = profileResponse.ok ? await profileResponse.json() : null;
-      const items = repositories
-        .filter(repo => !repo.fork && !repo.archived && repo.size > 0)
-        .sort((a, b) => {
-          const aFeatured = (a.topics || []).some(topic => ['featured', 'portfolio'].includes(topic.toLowerCase())) ? 1 : 0;
-          const bFeatured = (b.topics || []).some(topic => ['featured', 'portfolio'].includes(topic.toLowerCase())) ? 1 : 0;
-          if (aFeatured !== bFeatured) return bFeatured - aFeatured;
-          return new Date(b.pushed_at || b.updated_at) - new Date(a.pushed_at || a.updated_at);
-        })
-        .map(repo => ({
-          id: repo.id,
-          name: repo.name,
-          title: repo.name.replace(/[-_]+/g, ' ').replace(/\b\w/g, letter => letter.toUpperCase()),
-          description: repo.description || 'Explore the source code and project details on GitHub.',
-          url: repo.html_url,
-          language: repo.language || 'SOFTWARE',
-          topics: repo.topics || [],
-          category: inferCategory(repo.topics || [], repo.language || '', repo.name),
-          stars: repo.stargazers_count,
-          forks: repo.forks_count,
-          updatedAt: repo.pushed_at || repo.updated_at,
-          homepage: repo.homepage || null
-        }));
-      setLiveProjects(items);
-      setGithubProfile(profileData ? {
-        login: profileData.login,
-        name: profileData.name,
-        avatarUrl: profileData.avatar_url,
-        htmlUrl: profileData.html_url,
-        bio: profileData.bio,
-        publicRepos: profileData.public_repos,
-        followers: profileData.followers,
-        following: profileData.following
-      } : null);
-      setProjectsUpdatedAt(new Date().toISOString());
+      const response = await fetch(`/api/github/repos${forceRefresh ? '?refresh=true' : ''}`, { headers: { Accept: 'application/json', ...(forceRefresh ? { 'Cache-Control': 'no-cache' } : {}) }, cache: forceRefresh ? 'no-store' : 'default' });
+      if (!response.ok) throw new Error('GitHub sync unavailable');
+      const data = await response.json();
+      setLiveProjects(Array.isArray(data.items) ? data.items : []);
+      setGithubProfile(data.profile || null);
+      setProjectsUpdatedAt(data.updatedAt || new Date().toISOString());
       setProjectsError(false);
     } catch {
       setProjectsError(true);
@@ -271,7 +226,7 @@ export default function Portfolio() {
   };
   useEffect(() => {
     syncProjects();
-    const refresh = window.setInterval(syncProjects, 5 * 60 * 1000);
+    const refresh = window.setInterval(() => syncProjects(), 5 * 60 * 1000);
     return () => window.clearInterval(refresh);
   }, []);
   const projectItems = liveProjects.length ? liveProjects : projects.map(p => ({ id: p[1], title: p[0], name: p[1], language: p[2], topics: [p[2].toLowerCase()], description: p[3], url: 'https://github.com/pranav1237/' + p[1], stars: null, forks: null, updatedAt: null }));
@@ -320,7 +275,7 @@ export default function Portfolio() {
 
       <Reveal id="projects" className="section">
         <header><span>03 / SELECTED WORK</span><h2>Proof over<br/><em>promises.</em></h2><p>A selection of machine learning, AI, recommendation and full-stack projects.</p></header>
-        <div className="project-toolbar"><div className="filters" role="group" aria-label="Filter projects">{filters.map(x=><button aria-pressed={filter===x} className={filter===x?'active':''} onClick={()=>{setFilter(x);setProjectIndex(0);}} key={x}>{x}</button>)}</div><button className="sync-button" onClick={() => syncProjects()} disabled={projectsLoading}>{projectsLoading ? 'SYNCING…' : '↻ REFRESH'}</button></div>
+        <div className="project-toolbar"><div className="filters" role="group" aria-label="Filter projects">{filters.map(x=><button aria-pressed={filter===x} className={filter===x?'active':''} onClick={()=>{setFilter(x);setProjectIndex(0);}} key={x}>{x}</button>)}</div><button className="sync-button" onClick={() => syncProjects(true)} disabled={projectsLoading}>{projectsLoading ? 'SYNCING…' : '↻ REFRESH'}</button></div>
         <div className="project-count">{String(visibleProjects.length).padStart(2,'0')} PROJECTS / {liveProjects.length ? 'LIVE FROM GITHUB' : 'FEATURED PROJECTS'}{projectsUpdatedAt && <span> · SYNCED {formatUpdated(projectsUpdatedAt)}</span>}</div>
         {projectsError && <p className="sync-note">Live GitHub sync is temporarily unavailable. Showing the featured project list instead.</p>}
         {projectsLoading && !liveProjects.length && !projectsError && <p className="sync-note">Connecting to GitHub and loading your latest repositories…</p>}
